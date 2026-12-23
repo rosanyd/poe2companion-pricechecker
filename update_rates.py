@@ -8,7 +8,9 @@
 #   python3 update_rates.py rates.json --from-saved x.json    build rates.json from a saved read instead (for tests)
 #
 # rates.json: {"made": UTC time, "source": "poe.ninja", "leagues": [league, league]}
-#   league: {"id", "name" (Softcore or Hardcore), "read" (UTC time), "ex" and "chaos" (how many make one Divine Orb), "items"}
+#   league: {"id", "name" (Softcore or Hardcore), "read" (UTC time), "ex" and "chaos" (how many make one Divine Orb), "items",
+#            "px" (how the three big pairs really traded, each from its own market: ed = Exalted per Divine,
+#            cd = Chaos per Divine, ec = Exalted per Chaos) and "pv" (how much each of those pairs traded, in divine)}
 #   item:   [name, group, worth in divine, traded volume in divine, the currency it trades against most, that ratio,
 #            change over 7 days in percent, the 7 daily points of that change]
 import json, sys, os, time, calendar, urllib.parse
@@ -23,7 +25,7 @@ def sig(x, n=5):
     return float('%.*g' % (n, float(x)))
 
 
-def pack(league_id, shown, overviews, read):
+def pack(league_id, shown, overviews, read, px=None, pv=None):
     names = {}
     for _, ov in overviews:
         for it in (ov.get('items') or []) + ((ov.get('core') or {}).get('items') or []):
@@ -49,7 +51,28 @@ def pack(league_id, shown, overviews, read):
                           sig(l.get('maxVolumeRate') or 0), None if chg is None else round(float(chg), 1), pts])
     if len(items) < 10 or not rates.get('exalted') or not rates.get('chaos'):
         raise ValueError('only %d prices came back for %s' % (len(items), league_id))
-    return {'id': league_id, 'name': shown, 'read': read, 'ex': sig(rates['exalted']), 'chaos': sig(rates['chaos']), 'items': items}
+    out = {'id': league_id, 'name': shown, 'read': read, 'ex': sig(rates['exalted']), 'chaos': sig(rates['chaos']), 'items': items}
+    if px:
+        out['px'], out['pv'] = px, pv or {}
+    return out
+
+
+def pairs(league, ov):
+    # Exalted for Chaos has its own market. Its price is read here, not worked out from the two Divine prices,
+    # so the page can tell whether going through the third currency beats a straight swap.
+    ids = dict((it['id'], it.get('detailsId')) for it in (ov.get('core') or {}).get('items') or [])
+
+    def det(cid):
+        time.sleep(1)
+        d = up.get('/poe2/api/economy/exchange/current/details?league=%s&type=Currency&id=%s' % (urllib.parse.quote(league), urllib.parse.quote(ids[cid])))
+        return dict((p['id'], p) for p in d.get('pairs') or [])
+    dv, ch = det('divine'), det('chaos')
+    px, pv = {}, {}
+    for key, p in (('ed', dv.get('exalted')), ('cd', dv.get('chaos')), ('ec', ch.get('exalted'))):
+        if p and float(p.get('rate') or 0) > 0:
+            px[key] = sig(p['rate'])
+            pv[key] = round(float(p.get('volumePrimaryValue') or 0), 1)
+    return px, pv
 
 
 def fetch(league):
@@ -62,7 +85,12 @@ def fetch(league):
             others.append((shown, up.get('/poe2/api/economy/exchange/current/overview?league=%s&type=%s' % (q, kind))))
         except Exception as e:
             print('skipped', league, kind, '-', e)
-    return ov, others
+    try:
+        px, pv = pairs(league, ov)
+    except Exception as e:  # the page then works the third pair out from the other two, as before
+        print('no pair prices for', league, '-', e)
+        px, pv = {}, {}
+    return ov, others, px, pv
 
 
 def utc_now():
@@ -95,8 +123,8 @@ if __name__ == '__main__':
         leagues = []
         for lid, shown in ((soft, 'Softcore'), (hard, 'Hardcore')):
             try:
-                ov, others = fetch(lid)
-                leagues.append(pack(lid, shown, [('Currency', ov)] + others, utc_now()))
+                ov, others, px, pv = fetch(lid)
+                leagues.append(pack(lid, shown, [('Currency', ov)] + others, utc_now(), px, pv))
                 if shown == 'Softcore' and len(sys.argv) > 2:
                     # prices.txt for the Companion, exactly as update_prices.py writes it (its time is US Central)
                     os.environ['TZ'] = os.environ.get('PRICES_TZ', 'America/Chicago'); time.tzset()
