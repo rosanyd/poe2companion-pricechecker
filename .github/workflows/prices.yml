@@ -2,27 +2,43 @@
 #   prices.txt  for the PoE2 Companion's Refresh button (softcore, as before)
 #   rates.json  for the Currency Desk page, index.html (softcore and hardcore)
 # No player's PC ever calls poe.ninja.
-# GitHub starts scheduled jobs late and skips many of them, so the job is offered a start every 10 minutes
-# and update_rates.py does nothing while the saved prices are under 25 minutes old.
-# "Run workflow" on the Actions page always reads fresh prices.
+#
+# How it keeps going (since 23 Dec 2026): GitHub's own timer started this job only every few hours,
+# so the job now restarts itself. A "loop" run fetches the prices, then its second job waits 30 minutes
+# in the environment "pause" (a wait timer, set under Settings > Environments; no runner is used
+# while it waits) and starts the next loop run. GitHub's timer below is only the backup: any run
+# that finds no loop waiting starts one. "Run workflow" on the Actions page always reads fresh
+# prices and also starts the loop if it has stopped.
+# update_rates.py does nothing while the saved prices are under 25 minutes old, unless FORCE=1.
 name: Update prices
 on:
   schedule:
     - cron: '7-59/10 * * * *'
   workflow_dispatch:
+    inputs:
+      chain:
+        description: 'Leave empty. The job sets this to 1 when it restarts itself.'
+        required: false
+        default: ''
 permissions:
   contents: write
-concurrency:
-  group: prices
-  cancel-in-progress: false
+  actions: write
 jobs:
   update:
     runs-on: ubuntu-latest
+    concurrency:
+      group: prices
+      cancel-in-progress: false
+    outputs:
+      t: ${{ steps.clock.outputs.t }}
     steps:
+      - name: Note the start time
+        id: clock
+        run: echo "t=$(date -u +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - name: Fetch prices
         env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.chain != '1' && '1' || '' }}
         run: python3 update_rates.py rates.json prices.txt
       - name: Save
         run: |
@@ -30,4 +46,51 @@ jobs:
           git config user.email "prices-bot@users.noreply.github.com"
           git add prices.txt rates.json
           git diff --cached --quiet || git commit -m "Prices $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          git push || (git pull --rebase && git push)
+      - name: Start the loop if it is not running
+        if: ${{ always() && github.event.inputs.chain != '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow prices.yml --limit 40 --json databaseId,status --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID) | select(.status != \"completed\")] | length" || echo unknown)
+          echo "other unfinished runs: $others"
+          if [ "$others" = "0" ]; then
+            gh workflow run prices.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=1
+            echo "loop started"
+            sleep 10
+          fi
+  again:
+    needs: update
+    if: ${{ always() && github.event.inputs.chain == '1' }}
+    runs-on: ubuntu-latest
+    environment: pause
+    steps:
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="${{ needs.update.outputs.t }}"
+          if [ -z "$t" ]; then
+            started=$(gh run view "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --json createdAt --jq .createdAt || true)
+            t=$(date -u -d "${started:-now}" +%s)
+          fi
+          age=$(( $(date -u +%s) - t ))
+          echo "this run started $age seconds ago"
+          if [ "$age" -lt 1200 ]; then
+            echo "The 30 minute wait did not happen (is the wait timer of the environment 'pause' still set?). Stopping here so the job cannot restart itself in a fast circle."
+            exit 1
+          fi
+          newer=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow prices.yml --limit 40 --json databaseId,status --jq "[.[] | select(.databaseId > $GITHUB_RUN_ID) | select(.status == \"waiting\")] | length" || echo 0)
+          if [ "${newer:-0}" != "0" ]; then
+            echo "a newer loop run is already waiting, so this one stops"
+            exit 0
+          fi
+          for try in 1 2 3; do
+            if gh workflow run prices.yml --repo "$GITHUB_REPOSITORY" --ref main -f chain=1; then
+              echo "next run started"
+              sleep 10
+              exit 0
+            fi
+            sleep 20
+          done
+          exit 1
