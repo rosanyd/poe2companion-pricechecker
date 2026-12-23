@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currency Desk for Path of Exile 2</title>
+<meta name="description" content="Works out which orders to place on the Path of Exile 2 Currency Exchange to swap Exalted, Chaos and Divine Orbs for the most value.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23e6b84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{--bg:#10141b;--pn:#161c26;--up:#1d2531;--ln:#2a3444;--ink:#e8ecf2;--dim:#93a0b4;--d:#e6b84a;--e:#6aa8ff;--c:#f0685f;--ok:#5bcb8f;--warn:#e8894a;--txt:Barlow,system-ui,"Segoe UI",sans-serif;--num:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--txt);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:24px 0 16px}
+h1{font:600 28px/1 var(--num);margin:0}
+h1 small{display:block;font:400 13px/1.3 var(--txt);color:var(--dim);margin-top:6px}
+h2{font:600 19px/1.2 var(--num);margin:0 0 12px}
+h3{font:600 16px/1.2 var(--num);margin:0}
+p{margin:0}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chip{color:var(--dim);font-size:13px}
+.chip.warn,.warn{color:var(--warn)}
+button{font:500 14px var(--txt);color:var(--ink);cursor:pointer}
+.btn{background:var(--up);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;transition:transform .08s,background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:#42506a}
+.btn:active,.seg button:active{transform:scale(.96)}
+.btn.lit{background:var(--ok);border-color:var(--ok);color:#0b1a12}
+.btn:disabled{opacity:.6;cursor:default}
+.seg{display:inline-flex;background:var(--up);border:1px solid var(--ln);border-radius:8px;padding:2px;gap:2px}
+.seg button{background:none;border:0;border-radius:6px;padding:5px 11px;color:var(--dim);transition:background .15s,color .15s,transform .08s}
+.seg button.on{background:#33415a;color:var(--ink)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 13px;color:var(--dim);font-size:15px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);border-color:var(--d)}
+:focus-visible{outline:2px solid var(--e);outline-offset:2px}
+main{padding:18px 0 8px}
+section{display:none}
+section.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:16px;align-items:start}
+.col{display:grid;gap:16px;min-width:0}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px;min-width:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ph h2{margin:0}
+.hint,.foot,.note{color:var(--dim);font-size:13.5px;max-width:68ch}
+.hint{margin:-4px 0 14px}
+.note{margin-top:12px}
+.note b{color:var(--ok);font-weight:600}
+.empty{color:var(--dim);padding:6px 0}
+.cur{white-space:nowrap}
+.cur::before{content:"";display:inline-block;width:.58em;height:.58em;border-radius:50%;background:var(--k);margin:0 .36em 0 .12em;vertical-align:.06em}
+.d{--k:var(--d)}.e{--k:var(--e)}.c{--k:var(--c)}
+.have{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.have.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fld{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln);border-left:3px solid var(--k,var(--ln));border-radius:8px;padding:0 12px;color:var(--dim)}
+.fld:focus-within{border-color:var(--k,var(--e))}
+.fld span{white-space:nowrap}
+input,textarea{font:inherit;color:var(--ink)}
+.fld input{flex:1;min-width:0;background:none;border:0;outline:0;padding:9px 0;text-align:right;font:600 22px var(--num);font-variant-numeric:tabular-nums}
+::placeholder{color:#5b677a}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.lbl{color:var(--dim)}
+.rr{display:grid;grid-template-columns:1fr 84px 84px;gap:4px 8px;align-items:end;padding:12px 0 12px 12px;border-top:1px solid var(--ln);border-left:3px solid transparent;margin-left:-12px}
+.rr.need{border-left-color:var(--warn)}
+.rr.set{border-left-color:var(--ok)}
+.rl b{display:block;font-weight:500}
+.rl small,.rr label{color:var(--dim);font-size:12.5px}
+.rr label{display:grid;gap:3px}
+.rr input,.txt,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:7px;padding:7px 9px;outline:0}
+.rr input{text-align:right;font:600 17px var(--num)}
+.rr input:focus,.txt:focus,textarea:focus{border-color:var(--e)}
+.rs{grid-column:1/-1;color:var(--dim);font-size:12.5px}
+.rr.need .rs{color:var(--warn)}
+.rr.set .rs{color:var(--ok)}
+.blk+.blk{margin-top:18px;padding-top:18px;border-top:1px solid var(--ln)}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.tag{font-size:12px;color:var(--ok);border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
+.big{font:500 22px/1.15 var(--num)}
+.big b{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.left{color:var(--dim)}
+.tk{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--ln);border-radius:8px;margin-top:10px;max-width:520px}
+.tk.est{border-style:dashed}
+.half{padding:9px 14px 10px}
+.half+.half{border-left:1px dashed var(--ln)}
+.half small{display:block;font-size:11px;letter-spacing:.09em;color:var(--dim)}
+.half b{font:600 26px/1.2 var(--num);margin-right:2px;font-variant-numeric:tabular-nums}
+.meta{grid-column:1/-1;border-top:1px solid var(--ln);padding:6px 14px;color:var(--dim);font-size:13px}
+.foot{margin-top:8px}
+.wk{display:grid;grid-template-columns:1fr auto 64px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--ln)}
+.wk b{font:600 17px var(--num)}
+.up{color:var(--ok)}.dn{color:var(--c)}
+.wk>.up,.wk>.dn,.mc{text-align:right;font:600 16px var(--num)}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{font-weight:500;color:var(--dim);font-size:13px;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:baseline}
+.n{text-align:right}
+td.n{font:600 16px var(--num);font-variant-numeric:tabular-nums}
+td small{display:block;font:400 12.5px var(--txt);color:var(--dim)}
+tr.best td{background:#18241f}
+.scroll{overflow-x:auto}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
+.txt{max-width:240px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;margin-top:16px}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+.mn{min-width:0}
+.mn b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn small,.mc small{display:block;color:var(--dim);font:400 12.5px var(--txt)}
+.mc small{white-space:nowrap}
+.x{background:none;border:0;color:var(--dim);padding:2px 6px}
+.x:hover{color:var(--c)}
+#err{background:#2a1d18;border:1px solid #5a3626;color:#f3c3a6;border-radius:8px;padding:10px 14px;margin-bottom:16px}
+footer{color:var(--dim);font-size:13px;padding:14px 0 40px;max-width:76ch}
+footer a{color:inherit}
+@media(max-width:820px){.cols,.two,.have.three{grid-template-columns:minmax(0,1fr)}.tools{margin-left:0}.big b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Currency Desk<small>Orders to place on the Path of Exile 2 Currency Exchange</small></h1>
+<div class="tools">
+<div class="seg" data-k="lg" aria-label="League"><button data-v="Hardcore">Hardcore</button><button data-v="Softcore">Softcore</button></div>
+<span class="chip" id="age">Loading prices</span>
+<button class="btn" id="refresh">Refresh prices</button>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections">
+<button data-tab="convert">Convert</button><button data-tab="sell">Best price</button><button data-tab="buy">Cost to buy</button><button data-tab="pile">Sell a pile</button><button data-tab="movers">Movers</button><button data-tab="log">Profit log</button>
+</nav>
+<main>
+<div id="err" hidden>Prices did not load. Check the connection and press Refresh prices. Ratios you type from the game still work.</div>
+
+<section id="convert">
+<div class="cols">
+<div class="col">
+<div class="pn">
+<h2>You have</h2>
+<div class="have">
+<label class="fld d"><span class="cur d">Divine</span><input id="h-d" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+<label class="fld e"><span class="cur e">Exalted</span><input id="h-e" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+<label class="fld c"><span class="cur c">Chaos</span><input id="h-c" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+</div>
+<div class="row"><span class="lbl">Turn it all into</span><div class="seg" data-k="T"><button data-v="d" class="cur d">Divine</button><button data-v="e" class="cur e">Exalted</button><button data-v="c" class="cur c">Chaos</button></div></div>
+</div>
+<div class="pn">
+<h2>Ratios from the game</h2>
+<p class="hint">poe.ninja runs a few percent behind the game. For exact orders, open the Currency Exchange, pick the two currencies, hold Alt, and type the first line of Available Trades and the first line of Competing Trades.</p>
+<div id="ratios"></div>
+</div>
+</div>
+<div class="col">
+<div class="pn" id="plan"></div>
+<div class="pn" id="week"></div>
+</div>
+</div>
+</section>
+
+<section id="sell">
+<div class="pn">
+<h2>Which price is worth the most?</h2>
+<p class="hint">Type what the item would sell for in each currency. Leave out the ones you do not know.</p>
+<div class="have three">
+<label class="fld d"><span class="cur d">Divine</span><input id="s-d" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label class="fld e"><span class="cur e">Exalted</span><input id="s-e" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label class="fld c"><span class="cur c">Chaos</span><input id="s-c" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+</div>
+<div class="row"><span class="lbl">I am collecting</span><div class="seg" data-k="T"><button data-v="d" class="cur d">Divine</button><button data-v="e" class="cur e">Exalted</button><button data-v="c" class="cur c">Chaos</button></div></div>
+<div id="sellout"></div>
+</div>
+</section>
+
+<section id="buy">
+<div class="pn">
+<h2>What does it cost me?</h2>
+<p class="hint">Something is priced in one currency and you hold another. Type the price and see what each currency has to pay for it.</p>
+<div class="row" style="margin-top:0"><label class="fld" style="max-width:220px"><span>I need</span><input id="need-n" inputmode="numeric" autocomplete="off" placeholder="0"></label><div class="seg" data-k="x"><button data-v="d" class="cur d">Divine</button><button data-v="e" class="cur e">Exalted</button><button data-v="c" class="cur c">Chaos</button></div></div>
+<div id="buyout"></div>
+</div>
+</section>
+
+<section id="pile">
+<div class="pn">
+<h2>Sell a pile</h2>
+<p class="hint">One line each: a number and a name. Short names work, like 12 annul or 300 regal. Values are poe.ninja prices, so treat them as close, not exact.</p>
+<textarea id="pile-in" spellcheck="false" placeholder="12 annul&#10;300 regal&#10;40 vaal"></textarea>
+<div id="pileout"></div>
+</div>
+</section>
+
+<section id="movers">
+<div class="pn">
+<h2>What is moving</h2>
+<p class="hint">Change over the last 7 days, counted in Divine, so a falling Exalted does not make everything else look like it is rising. This is what already happened, not a forecast. Thinly traded things jump on a handful of trades.</p>
+<div class="row" style="margin-top:0"><span class="lbl">Show the busiest</span><div class="seg" data-k="vol"><button data-v="40">40</button><button data-v="120">120</button><button data-v="9999">Everything</button></div><input class="txt" id="find" placeholder="Find an item" autocomplete="off"></div>
+<div class="two" id="moveout"></div>
+</div>
+</section>
+
+<section id="log">
+<div class="pn">
+<div class="ph"><h2>Profit log</h2><button class="btn" id="log-add">Save what I have now</button></div>
+<p class="hint">Saves the three amounts from Convert at today's prices, so you can see whether the stash is growing. It stays in this browser, one list per league.</p>
+<div id="logout"></div>
+</div>
+</section>
+</main>
+<footer>Prices come from <a href="https://poe.ninja/poe2/economy" rel="noopener">poe.ninja</a> and their age is shown at the top. Numbers you type from the game are used first and are forgotten after 6 hours. Everything you type stays in this browser. Fan-made, not affiliated with Grinding Gear Games.</footer>
+</div>
+<script>
+const SRC=['https://raw.githubusercontent.com/rosanyd/poe2companion-pricechecker/main/rates.json','rates.json'];
+const N={d:'Divine',e:'Exalted',c:'Chaos'},FULL={d:'Divine Orb',e:'Exalted Orb',c:'Chaos Orb'},KEYS=['d','e','c'];
+const PAIRS=['ed','cd','ec'],PAIR={ed:'ed',de:'ed',cd:'cd',dc:'cd',ec:'ec',ce:'ec'};  // a pair is named cheap + dear
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const fi=n=>Math.round(n).toLocaleString('en-US');
+const fx=(n,d)=>(+n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d});
+const fr=k=>k>0?fx(k,k>=100?1:k>=10?2:3):'?';
+const fv=n=>n>=100?fi(n):fx(n,n>=10?1:2);
+const pc=x=>{const a=Math.abs(x*100);return(x<0?'\u2212':'+')+a.toFixed(a<10?1:0)+'%'};
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/[,\s]/g,''));return n>0?n:0};
+const cur=k=>'<span class="cur '+k+'">'+N[k]+'</span>';
+const ago=m=>m<90?m+' min':Math.round(m/60)+' h';
+const ratio=v=>{const a=(String(v).match(/\d[\d,]*\.?\d*|\.\d+/g)||[]).map(num).filter(x=>x>0);return!a.length?null:a.length>1?Math.max(a[0],a[1])/Math.min(a[0],a[1]):a[0]};
+
+let S={lg:'Hardcore',T:'d',H:{},R:{},tab:'convert',sell:{},need:{n:'',x:'d'},pile:'',vol:40,find:'',log:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('currency-desk'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('currency-desk',JSON.stringify(S))}catch(e){}};
+let DATA=null,L={items:[],by:{}},COPY='';
+
+// ---- the exchange: two numbers per pair, both written as cheap per dear ----
+const typed=p=>{const r=(S.R[S.lg]||{})[p]||{};return Date.now()-(r.t||0)<216e5?r:{}};
+const mid0=p=>p==='ed'?L.ex:p==='cd'?L.chaos:L.ex/L.chaos;
+function book(p){const r=typed(p),m=mid0(p);let a=r.a,c=r.c;if(a&&c&&a>c){const t=a;a=c;c=t}
+  const lo=a||c||m,hi=c||a||m;return{lo:lo,hi:hi,est:!(a&&c),mid:(lo+hi)/2}}
+const step=k=>{const t=k*.01,m=Math.pow(10,Math.floor(Math.log10(t))),f=t/m;return Math.max(.01,(f>=5?5:f>=2?2:1)*m)};
+const over=b=>{const s=step(b.lo),k=+(Math.floor(b.lo/s+1e-9)*s+s).toFixed(4);return k<b.hi?k:b.hi};
+const under=b=>{const s=step(b.hi),k=+(Math.ceil(b.hi/s-1e-9)*s-s).toFixed(4);return k>b.lo?k:b.lo};
+// mode: now = take what is offered, list = place an order one step in front of the line, mid = fair value
+function quote(f,t,mode){const p=PAIR[f+t],b=book(p),sell=p[1]===f;
+  const k=mode==='mid'?b.mid:sell?(mode==='now'?b.lo:under(b)):(mode==='now'?b.hi:over(b));
+  return{k:k,sell:sell,est:b.est,p:p,r:sell?k:1/k}}
+function hop(x,f,t,mode){const o=quote(f,t,mode);let want=0,have=0;
+  if(o.k>0){if(o.sell){have=x;want=Math.floor(x*o.k+1e-9)}else{want=Math.floor(x/o.k+1e-9);have=Math.ceil(want*o.k-1e-9)}}
+  return{f:f,t:t,want:want,have:have,left:x-have,k:o.k,sell:o.sell,est:o.est,p:o.p}}
+function route(H,T,mode,via){const h={d:H.d||0,e:H.e||0,c:H.c||0},steps=[],o=KEYS.filter(k=>k!==T);
+  const go=(f,t)=>{if(!(h[f]>0))return;const s=hop(h[f],f,t,mode);if(s.want>0){steps.push(s);h[f]=s.left;h[t]+=s.want}};
+  if(via){go(o.find(k=>k!==via),via);go(via,T)}else o.forEach(k=>go(k,T));
+  const val=KEYS.reduce((v,k)=>v+(k===T?h[k]:h[k]*quote(k,T,'mid').r),0);
+  return{h:h,steps:steps,val:val,est:steps.some(s=>s.est),id:steps.map(s=>s.f+s.t+s.have+'>'+s.want).join()}}
+function plan(H,T,mode){const direct=route(H,T,mode);let best=direct,alt=null;
+  KEYS.filter(k=>k!==T).forEach(v=>{const r=route(H,T,mode,v);if(r.id===direct.id||r.est||direct.est)return;r.via=v;
+    if(r.h[T]>best.h[T]&&r.h[T]>=best.h[T]*1.01)best=r;else if(r.val>direct.val*1.015&&(!alt||r.val>alt.val))alt=r});
+  best.alt=best===direct&&alt?{via:alt.via,gain:alt.val/direct.val-1}:null;return best}
+const hold=()=>{const H={};KEYS.forEach(k=>H[k]=Math.floor(num(S.H[k])));return H};
+
+// ---- drawing ----
+const rt=s=>s.sell?fr(s.want/s.have)+' : 1':'1 : '+fr(s.have/s.want);  // the ratio the two amounts make, as the game shows it
+function tk(s,n){return'<div class="tk'+(s.est?' est':'')+'"><div class="half"><small>I WANT</small><b>'+fi(s.want)+'</b> '+cur(s.t)+'</div><div class="half"><small>I HAVE</small><b>'+fi(s.have)+'</b> '+cur(s.f)+'</div><div class="meta">'+(n?'Step '+n+'. ':'')+'Ratio '+rt(s)+(s.est?', a poe.ninja estimate':'')+'</div></div>'}
+function big(h,T){const l=KEYS.filter(k=>k!==T&&h[k]>0).map(k=>fi(h[k])+' '+cur(k));
+  return'<div class="big"><b>'+fi(h[T])+'</b> '+cur(T)+'</div>'+(l.length?'<div class="left">and '+l.join(', ')+' left over</div>':'')}
+function blk(title,tag,p,foot){return'<div class="blk"><div class="bh"><h3>'+title+'</h3>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>'+big(p.h,S.T)+p.steps.map((s,i)=>tk(s,p.steps.length>1?i+1:0)).join('')+'<p class="foot">'+foot+'</p></div>'}
+function say(title,p){const l=KEYS.filter(k=>k!==S.T&&p.h[k]>0).map(k=>fi(p.h[k])+' '+N[k]);
+  return title+': '+p.steps.map(s=>'I WANT '+fi(s.want)+' '+N[s.t]+', I HAVE '+fi(s.have)+' '+N[s.f]+' (ratio '+rt(s)+')').join(', then ')+'. Ends with '+fi(p.h[S.T])+' '+N[S.T]+(l.length?' and '+l.join(', ')+' left over':'')+'.'}
+function spark(f){const a=[1].concat(f),lo=Math.min.apply(0,a),hi=Math.max.apply(0,a),w=72,h=22;
+  const pts=a.map((v,i)=>(i*w/(a.length-1)).toFixed(1)+','+(h-1-(hi>lo?(v-lo)/(hi-lo):.5)*(h-2)).toFixed(1)).join(' ');
+  return'<svg class="'+(a[a.length-1]>=1?'up':'dn')+'" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
+// poe.ninja's 7 day line is measured against the currency a thing trades for most, so it is carried over into Divine here
+function fdiv(name,deep){const it=L.by[name];if(!it||!(it[7]||[]).length||deep>3)return null;const f=it[7].map(x=>1+x/100);
+  if(name===FULL.d)return f.map(()=>1);if(it[4]===FULL.d)return f;
+  const g=fdiv(it[4],(deep||0)+1);if(!g||g.length<f.length)return null;const o=g.length-f.length;return f.map((x,i)=>x*g[i+o])}
+const put=(sel,v)=>{const i=$(sel);if(document.activeElement!==i)i.value=v||''};
+
+function rConvert(){KEYS.forEach(k=>put('#h-'+k,S.H[k]));
+  const H=hold(),T=S.T,src=KEYS.filter(k=>k!==T&&H[k]>0),used={};let html='';COPY='';
+  if(!KEYS.some(k=>H[k]>0))html='<p class="empty">Type what you have on the left. The orders to place show up here.</p>';
+  else if(!src.length)html='<p class="empty">It is already all in '+N[T]+'.</p>';
+  else if(src.some(k=>!(quote(k,T,'now').k>0)))html='<p class="empty">There is no price for that swap yet. Type its two ratios from the game on the left, or press Refresh prices.</p>';
+  else{const A=plan(H,T,'list'),B=plan(H,T,'now');A.steps.concat(B.steps).forEach(s=>used[s.p]=1);
+    if(!B.steps.length&&!A.steps.length)html='<p class="empty">That is not enough to get 1 '+N[T]+' yet.</p>';
+    else if(A.steps.concat(B.steps).every(s=>s.est)){html=blk('Roughly','',B,'From poe.ninja prices, so the game will be a few percent off. Type the two numbers from the game on the left to get exact orders.');COPY=say('Roughly',B)}
+    else{const same=A.id===B.id,more=A.h[T]-B.h[T],g=A.val/B.val-1;
+      if(!same)html+=blk('List and wait','most value',A,'Place the order and let it fill. At this ratio it stands first in line.');
+      html+=blk('Right now','',B,'Fills at once while the stock at that ratio lasts. Anything past the stock waits as an order at the same ratio.');
+      html+=same?'<p class="note">The two ratios are too close together for a listed order to beat this.</p>':'<p class="note">Listing '+(more>0?'gets you <b>'+fi(more)+' more '+N[T]+'</b>, about '+pc(g)+' in total value.':'ends about <b>'+pc(g)+'</b> ahead in total value.')+'</p>';
+      const al=A.alt||B.alt;if(al)html+='<p class="note">Going through '+N[al.via]+' first would not get you more '+N[T]+', but it would leave about '+pc(al.gain)+' more in leftovers.</p>';
+      COPY=(same?'':say('List and wait',A)+'\n')+say('Right now',B)}
+    html+='<p class="note">Every order costs gold. The game shows the fee before you place it, and a plan with two steps pays it twice.</p>'}
+  $('#plan').innerHTML='<div class="ph"><h2>Do this</h2>'+(COPY?'<button class="btn" id="copy">Copy steps</button>':'')+'</div>'+html;
+  PAIRS.forEach(p=>{const row=$('[data-row='+p+']'),r=typed(p),b=book(p),m=mid0(p),need=b.est&&used[p],mins=Math.round((Date.now()-(r.t||0))/6e4);
+    row.querySelectorAll('input').forEach(i=>{i.placeholder=m>0?fr(m):'';if(document.activeElement!==i)i.value=r[i.dataset.s]?+r[i.dataset.s].toFixed(4):''});
+    const off=!b.est&&m>0&&(b.mid>m*1.4||b.mid<m*.7);
+    row.classList.toggle('need',!!need||off);row.classList.toggle('set',!b.est&&!off);
+    row.querySelector('.rs').textContent=off?'That is far from the poe.ninja price of '+fr(m)+'. Check it is the right row.':b.est?(need?'Type both numbers for exact orders'+(m>0?'. poe.ninja says '+fr(m):''):m>0?'Using the poe.ninja price, '+fr(m):'No price yet'):'From the game'+(mins>=20?', typed '+ago(mins)+' ago':'')});
+  const fe=fdiv(FULL.e),fc=fdiv(FULL.c),t=[],okf=f=>f&&f.every(x=>x>0);
+  if(okf(fe))t.push(['d','e',L.ex,fe.map(x=>1/x)]);
+  if(okf(fc))t.push(['d','c',L.chaos,fc.map(x=>1/x)]);
+  if(okf(fe)&&okf(fc)&&fe.length===fc.length)t.push(['c','e',L.ex/L.chaos,fc.map((x,i)=>x/fe[i])]);
+  $('#week').innerHTML='<h2>The last 7 days</h2>'+(t.length?t.map(w=>{const z=w[3][w[3].length-1];return'<div class="wk"><div>1 '+cur(w[0])+' costs <b>'+fr(w[2])+'</b> '+cur(w[1])+'</div>'+spark(w[3])+'<div class="'+(z>=1?'up':'dn')+'">'+pc(z-1)+'</div></div>'}).join('')+'<p class="foot">From poe.ninja. Past movement, not a forecast.</p>':'<p class="empty">No price history loaded.</p>')}
+
+function rSell(){KEYS.forEach(k=>put('#s-'+k,S.sell[k]));const T=S.T,w=(k,m)=>k===T?1:quote(k,T,m).r;
+  const rows=KEYS.map(k=>{const p=num(S.sell[k]);return{k:k,p:p,l:p*w(k,'list'),n:p*w(k,'now'),est:k!==T&&quote(k,T,'now').est}}).sort((a,b)=>b.l-a.l);
+  const got=rows.filter(r=>r.p>0&&r.l>0),best=got[0],o=$('#sellout');
+  if(!best){o.innerHTML='<p class="empty" style="margin-top:14px">Type at least one price.</p>';return}
+  const cell=(r,v)=>r.p?(r.est?'about ':'')+fv(v)+' '+N[T]:'';
+  o.innerHTML='<div class="scroll"><table><thead><tr><th>Price</th><th class="n">Worth if you list the swap</th><th class="n">Worth right now</th><th class="n">To match the best</th></tr></thead><tbody>'+rows.map(r=>{const m=best.l/w(r.k,'list');
+    return'<tr'+(r===best?' class="best"':'')+'><td>'+(r.p?fv(r.p)+' ':'')+cur(r.k)+'</td><td class="n">'+cell(r,r.l)+'</td><td class="n">'+cell(r,r.n)+'</td><td class="n">'+(r===best?'<span class="tag">best</span>':m>0?'at least '+(m>=20?fi(Math.ceil(m)):fx(m,2)):'')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<p class="note">'+(got.length>1?'Take the '+N[best.k]+' price. It beats the next one by <b>'+pc(best.l/got[1].l-1)+'</b>.':'The last column shows what the other currencies would have to pay to be just as good.')+(best.k!==T?' Then swap it into '+N[T]+' with Convert.':'')+'</p>'}
+
+function rBuy(){put('#need-n',S.need.n);const n=Math.ceil(num(S.need.n)),X=S.need.x,H=hold(),o=$('#buyout');
+  if(!n){o.innerHTML='<p class="empty" style="margin-top:14px">Type how much you need.</p>';return}
+  const rows=KEYS.filter(k=>k!==X).map(k=>{const ql=quote(k,X,'list'),qn=quote(k,X,'now');
+    return{k:k,q:ql,cl:Math.ceil(n/ql.r-1e-9),cn:Math.ceil(n/qn.r-1e-9),v:n/ql.r*quote(k,X,'mid').r,est:qn.est}}).filter(r=>r.cl>0&&isFinite(r.cl));
+  if(!rows.length){o.innerHTML='<p class="empty" style="margin-top:14px">There is no price for that yet. Press Refresh prices.</p>';return}
+  const b=rows.slice().sort((a,c)=>a.v-c.v)[0];
+  o.innerHTML='<div class="scroll"><table><thead><tr><th>Pay with</th><th class="n">If you list</th><th class="n">Right now</th><th>You have</th></tr></thead><tbody>'+rows.map(r=>'<tr'+(r===b?' class="best"':'')+'><td>'+cur(r.k)+'</td><td class="n">'+(r.est?'about ':'')+fi(r.cl)+'</td><td class="n">'+(r.est?'about ':'')+fi(r.cn)+'</td><td>'+fi(H[r.k])+(H[r.k]>=r.cl?', enough':', '+fi(r.cl-H[r.k])+' short')+'</td></tr>').join('')+'</tbody></table></div>'+
+    '<p class="note">'+(rows.length>1?N[b.k]+' is the cheaper way to pay. ':'')+'The order to list:</p>'+tk({f:b.k,t:X,have:b.cl,want:b.q.sell?Math.floor(b.cl*b.q.k+1e-9):n,k:b.q.k,sell:b.q.sell,est:b.q.est},0)}
+
+function find(s){const short={ex:FULL.e,exalt:FULL.e,exalts:FULL.e,exalted:FULL.e,div:FULL.d,divs:FULL.d,divine:FULL.d,divines:FULL.d,chaos:FULL.c}[s.toLowerCase().trim()];
+  if(short)return L.by[short];
+  const hit=t=>L.items.filter(i=>{const n=i[0].toLowerCase();return t.every(w=>n.indexOf(w)>=0)}).sort((a,b)=>a[0].length-b[0].length)[0];
+  const t=s.toLowerCase().split(/\s+/).filter(Boolean);return t.length?hit(t)||hit(t.map(w=>w.replace(/s$/,''))):null}
+function rPile(){put('#pile-in',S.pile);const o=$('#pileout'),sum={d:0,e:0,c:0};let tot=0,html='',n=0;
+  String(S.pile||'').split('\n').forEach(line=>{line=line.trim();if(!line)return;
+    const m=line.match(/^([\d.,]+)\s*[x\u00d7]?\s+(.+)$/i)||line.match(/^(.+?)\s*[x\u00d7:,]?\s*([\d.,]+)$/i),q=m?num(/^[\d.,]+$/.test(m[1])?m[1]:m[2]):0,it=m&&q?find(/^[\d.,]+$/.test(m[1])?m[2]:m[1]):null;
+    if(!it){html+='<tr><td colspan="4" class="warn">Could not read: '+esc(line)+'</td></tr>';return}
+    const own=KEYS.find(k=>FULL[k]===it[0]),pk=own||KEYS.find(k=>FULL[k]===it[4])||'d',amt=own?q:FULL[pk]===it[4]&&it[5]>0?q/it[5]:q*it[2];
+    sum[pk]+=amt;tot+=q*it[2];n++;
+    html+='<tr><td>'+esc(it[0])+'<small>'+esc(it[1])+'</small></td><td class="n">'+fi(q)+'</td><td class="n">'+(own?'':'about ')+fv(amt)+' '+N[pk]+'</td><td class="n">'+fv(q*it[2])+'</td></tr>'});
+  if(!html){o.innerHTML='';return}
+  const parts=KEYS.filter(k=>sum[k]>=1).map(k=>fi(Math.floor(sum[k]))+' '+cur(k));
+  o.innerHTML='<div class="scroll"><table><thead><tr><th>Item</th><th class="n">Count</th><th class="n">Sells for</th><th class="n">In Divine</th></tr></thead><tbody>'+html+'</tbody></table></div>'+
+    (n?'<p class="note">Sell each one on the Currency Exchange for the currency shown. That leaves you with about '+(parts.join(', ')||'nothing yet')+', worth about <b>'+fv(tot)+' Divine</b> together.</p><div class="row"><button class="btn" id="pile-go">Put these totals into Convert</button></div>':'');
+  rPile.sum=sum}
+
+function rMovers(){put('#find',S.find);const o=$('#moveout'),q=(S.find||'').toLowerCase().trim();
+  const rank=L.items.slice().sort((a,b)=>b[3]-a[3]),top={};rank.slice(0,S.vol).forEach(i=>top[i[0]]=1);
+  const all=L.items.filter(i=>i[0]!==FULL.d&&(q?i[0].toLowerCase().indexOf(q)>=0:top[i[0]])).map(i=>{const f=fdiv(i[0]);if(!f||f.length<2)return null;
+    const a=[1].concat(f),z=a.length-1;let run=0;for(let j=z;j>0&&a[j]>a[j-1];j--)run++;return{i:i,f:f,w:a[z]-1,d:a[z]/a[z-1]-1,run:run}}).filter(Boolean);
+  const row=m=>{const i=m.i;return'<div class="mv"><div class="mn"><b>'+esc(i[0])+'</b><small>'+(i[2]>=1?fv(i[2])+' Divine':fv(i[2]*L.ex)+' Exalted')+' each, volume '+fv(i[3])+(m.run>=4?', up '+m.run+' days in a row':'')+'</small></div>'+spark(m.f)+'<div class="mc '+(m.w>=0?'up':'dn')+'">'+pc(m.w)+'<small>last day '+pc(m.d)+'</small></div></div>'};
+  const list=(title,a)=>'<div><h3>'+title+'</h3>'+(a.length?a.map(row).join(''):'<p class="empty">Nothing here.</p>')+'</div>';
+  o.innerHTML=!L.items.length?'<p class="empty">No prices loaded.</p>':q?list('Matches',all.sort((a,b)=>b.i[3]-a.i[3]).slice(0,30)):
+    list('Rising',all.filter(m=>m.w>0).sort((a,b)=>b.w-a.w).slice(0,12))+list('Falling',all.filter(m=>m.w<0).sort((a,b)=>a.w-b.w).slice(0,12))}
+
+function rLog(){const a=(S.log[S.lg]||[]),o=$('#logout');
+  if(!a.length){o.innerHTML='<p class="empty">Nothing saved for '+esc(S.lg)+' yet.</p>';return}
+  o.innerHTML='<div class="scroll"><table><thead><tr><th>Saved</th><th class="n">Divine</th><th class="n">Exalted</th><th class="n">Chaos</th><th class="n">Worth in Divine</th><th class="n">Change</th><th></th></tr></thead><tbody>'+a.map((r,i)=>{const prev=a[i+1],ch=prev?r.v-prev.v:0;
+    return'<tr><td>'+new Date(r.t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</td><td class="n">'+fi(r.d)+'</td><td class="n">'+fi(r.e)+'</td><td class="n">'+fi(r.c)+'</td><td class="n">'+fx(r.v,2)+'</td><td class="n '+(ch>=0?'up':'dn')+'">'+(prev?(ch<0?'\u2212':'+')+fx(Math.abs(ch),2):'')+'</td><td class="n"><button class="x" data-del="'+i+'" aria-label="Remove this line">Remove</button></td></tr>'}).join('')+'</tbody></table></div>'+
+    (a.length>1?'<p class="note">Since the first save: <b>'+(a[0].v<a[a.length-1].v?'\u2212':'+')+fx(Math.abs(a[0].v-a[a.length-1].v),2)+' Divine</b>.</p>':'')}
+
+function chip(){const c=$('#age');if(!L.read){c.textContent=DATA===null?'Loading prices':'No prices loaded';return}
+  const m=Math.max(0,Math.round((Date.now()-Date.parse(L.read))/6e4));c.textContent='poe.ninja prices, '+(m<1?'just read':ago(m)+' old');c.className='chip'+(m>180?' warn':'')}
+function render(){$$('.seg').forEach(sg=>{const k=sg.dataset.k,v=String(k==='x'?S.need.x:S[k]);$$('.seg[data-k='+k+'] button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
+  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$$('section').forEach(s=>s.classList.toggle('on',s.id===S.tab));
+  chip();({convert:rConvert,sell:rSell,buy:rBuy,pile:rPile,movers:rMovers,log:rLog}[S.tab]||rConvert)()}
+function setLeague(){const ls=DATA&&DATA.leagues||[];L=ls.find(l=>l.name===S.lg)||ls[0]||{items:[]};if(L.name)S.lg=L.name;L.by={};L.items.forEach(i=>L.by[i[0]]=i);render()}
+function flash(b,text){const old=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=text;b.classList.add('lit');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old;b.classList.remove('lit')},1300)}
+async function refresh(manual){const b=$('#refresh');let d=null;if(manual){b.disabled=true;b.textContent='Refreshing'}
+  for(const u of SRC){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){d=await r.json();if(d&&d.leagues)break;d=null}}catch(e){}}
+  if(manual){b.disabled=false;b.textContent='Refresh prices';flash(b,d?'Prices refreshed':'Could not refresh')}
+  if(d)DATA=d;else if(!DATA)DATA=false;$('#err').hidden=!!DATA;setLeague()}
+
+$('#ratios').innerHTML=PAIRS.map(p=>'<div class="rr" data-row="'+p+'"><div class="rl"><b>'+N[p[0]]+' per '+N[p[1]]+'</b><small>I WANT '+N[p[0]]+', I HAVE '+N[p[1]]+'</small></div><label>Available<input data-p="'+p+'" data-s="a" inputmode="decimal" autocomplete="off"></label><label>Competing<input data-p="'+p+'" data-s="c" inputmode="decimal" autocomplete="off"></label><div class="rs"></div></div>').join('');
+document.addEventListener('input',e=>{const i=e.target,id=i.id||'';
+  if(i.dataset.p){const R=S.R[S.lg]=S.R[S.lg]||{},r=R[i.dataset.p]=R[i.dataset.p]||{};r[i.dataset.s]=ratio(i.value);r.t=Date.now()}
+  else if(id.indexOf('h-')===0)S.H[id[2]]=i.value;else if(id.indexOf('s-')===0)S.sell[id[2]]=i.value;
+  else if(id==='need-n')S.need.n=i.value;else if(id==='pile-in')S.pile=i.value;else if(id==='find')S.find=i.value;else return;
+  save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const sg=b.closest('.seg');
+  if(sg){const k=sg.dataset.k,v=b.dataset.v;if(k==='x')S.need.x=v;else S[k]=k==='vol'?+v:v;save();k==='lg'?setLeague():render()}
+  else if(b.dataset.tab){S.tab=b.dataset.tab;save();render()}
+  else if(b.id==='refresh')refresh(true);
+  else if(b.id==='copy'){const done=()=>flash(b,'Copied');navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(COPY).then(done,done):done()}
+  else if(b.id==='pile-go'){KEYS.forEach(k=>S.H[k]=rPile.sum[k]>=1?String(Math.floor(rPile.sum[k])):'');S.tab='convert';save();render();scrollTo(0,0)}
+  else if(b.id==='log-add'){const H=hold();if(!KEYS.some(k=>H[k]>0)){flash(b,'Type amounts in Convert first');return}
+    const v=KEYS.reduce((s,k)=>s+(k==='d'?H[k]:H[k]*quote(k,'d','mid').r),0);if(!isFinite(v)){flash(b,'No prices loaded');return}
+    (S.log[S.lg]=S.log[S.lg]||[]).unshift({t:Date.now(),d:H.d,e:H.e,c:H.c,v:v});save();render();flash(b,'Saved')}
+  else if(b.dataset.del){S.log[S.lg].splice(+b.dataset.del,1);save();render()}});
+render();refresh(false);setInterval(chip,3e4);setInterval(()=>refresh(false),6e5);
+</script>
+</body>
+</html>
