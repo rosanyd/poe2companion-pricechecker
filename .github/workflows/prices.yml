@@ -1,23 +1,33 @@
-# Fetches currency prices from poe.ninja once an hour and saves them as prices.txt in this repository.
-# The PoE2 Companion's Refresh button reads that file, so no player's PC ever calls poe.ninja.
+# Fetches prices from poe.ninja and saves them in this repository:
+#   prices.txt  for the PoE2 Companion's Refresh button (softcore, as before)
+#   rates.json  for the Currency Desk page, index.html (softcore and hardcore)
+# No player's PC ever calls poe.ninja.
+# GitHub starts scheduled jobs late and skips many of them, so the job is offered a start every 10 minutes
+# and update_rates.py does nothing while the saved prices are under 25 minutes old.
+# "Run workflow" on the Actions page always reads fresh prices.
 name: Update prices
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7-59/10 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fetch prices
-        run: python3 update_prices.py prices.txt
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python3 update_rates.py rates.json prices.txt
       - name: Save
         run: |
           git config user.name "prices-bot"
           git config user.email "prices-bot@users.noreply.github.com"
-          git add prices.txt
+          git add prices.txt rates.json
           git diff --cached --quiet || git commit -m "Prices $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
