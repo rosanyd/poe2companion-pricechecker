@@ -35,6 +35,7 @@ button{font:500 14px var(--txt);color:var(--ink);cursor:pointer}
 .btn:active,.seg button:active{transform:scale(.96)}
 .btn.lit{background:linear-gradient(180deg,#77ebbb,#35b480);border-color:#77ebbb;color:#06180f;box-shadow:0 0 18px -4px var(--ok)}
 .btn:disabled{opacity:.6;cursor:default}
+.btn.wait{border-color:var(--warn);color:var(--warn);box-shadow:0 0 16px -6px var(--warn)}
 .seg{display:inline-flex;background:var(--well);border:1px solid var(--ln);border-radius:9px;padding:3px;gap:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
 .seg button{background:none;border:1px solid transparent;border-radius:6px;padding:5px 10px;color:var(--dim);transition:background .15s,color .15s,border-color .15s,transform .08s}
 .seg button:hover{color:var(--ink)}
@@ -400,10 +401,10 @@ function render(){$$('.seg').forEach(sg=>{const k=sg.dataset.k,v=String(k==='x'?
   $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$$('section').forEach(s=>s.classList.toggle('on',s.id===S.tab));
   chip();({convert:rConvert,sell:rSell,buy:rBuy,pile:rPile,movers:rMovers,log:rLog}[S.tab]||rConvert)()}
 function setLeague(){const ls=DATA&&DATA.leagues||[];L=ls.find(l=>l.name===S.lg)||ls[0]||{items:[]};if(L.name)S.lg=L.name;L.by={};L.items.forEach(i=>L.by[i[0]]=i);render()}
-function flash(b,text){const old=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=text;b.classList.add('lit');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old;b.classList.remove('lit')},1300)}
-async function refresh(manual){const b=$('#refresh');let d=null;if(manual){b.disabled=true;b.textContent='Refreshing'}
+function flash(b,text,ms,cls){const old=b.dataset.t||(b.dataset.t=b.textContent);cls=cls||'lit';b.textContent=text;b.classList.remove('lit','wait');b.classList.add(cls);clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=old;b.classList.remove('lit','wait')},ms||1300)}
+async function refresh(manual){const b=$('#refresh'),was=DATA&&DATA.made;let d=null;if(manual){b.disabled=true;b.textContent='Refreshing'}
   for(const u of SRC){try{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(r.ok){d=await r.json();if(d&&d.leagues)break;d=null}}catch(e){}}
-  if(manual){b.disabled=false;b.textContent='Refresh prices';flash(b,d?'Prices refreshed':'Could not refresh')}
+  if(manual){b.disabled=false;b.textContent='Refresh prices';const same=d&&was&&d.made===was;flash(b,!d?'Could not refresh':same?'No newer prices yet':'Prices refreshed',d&&!same?1300:3200,d&&!same?'lit':'wait')}
   if(d)DATA=d;else if(!DATA)DATA=false;$('#err').hidden=!!DATA;setLeague()}
 
 $('#ratios').innerHTML=PAIRS.map(p=>'<div class="rr" data-row="'+p+'"><div class="rl"><b>'+N[p[0]]+' per '+N[p[1]]+'</b><small>I WANT '+N[p[0]]+', I HAVE '+N[p[1]]+'</small></div><label>Available<input data-p="'+p+'" data-s="a" inputmode="decimal" autocomplete="off"></label><label>Competing<input data-p="'+p+'" data-s="c" inputmode="decimal" autocomplete="off"></label><div class="rs"></div></div>').join('');
