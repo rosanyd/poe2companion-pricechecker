@@ -75,6 +75,12 @@ input,textarea{font:inherit;color:var(--ink)}
 .rs{grid-column:1/-1;color:var(--dim);font-size:12.5px}
 .rr.need .rs{color:var(--warn)}
 .rr.set .rs{color:var(--ok)}
+.vd{border-left:3px solid var(--ok);padding:1px 0 2px 12px;margin-bottom:14px}
+.vd small{display:block;color:var(--ok);font-size:13px}
+.vd b{font:600 21px/1.25 var(--num)}
+summary{cursor:pointer;font:600 17px/1.3 var(--num)}
+summary small{display:block;font:400 13px/1.4 var(--txt);color:var(--dim);margin:3px 0 0 18px}
+#worth b{color:var(--ink);font-weight:500}
 .blk+.blk{margin-top:18px;padding-top:18px;border-top:1px solid var(--ln)}
 .bh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .tag{font-size:12px;color:var(--ok);border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
@@ -145,12 +151,13 @@ footer a{color:inherit}
 <label class="fld c"><span class="cur c">Chaos</span><input id="h-c" inputmode="numeric" autocomplete="off" placeholder="0"></label>
 </div>
 <div class="row"><span class="lbl">Turn it all into</span><div class="seg" data-k="T"><button data-v="d" class="cur d">Divine</button><button data-v="e" class="cur e">Exalted</button><button data-v="c" class="cur c">Chaos</button></div></div>
+<p class="hint" id="worth" style="margin:14px 0 0"></p>
 </div>
-<div class="pn">
-<h2>Ratios from the game</h2>
-<p class="hint">poe.ninja runs a few percent behind the game. For exact orders, open the Currency Exchange, pick the two currencies, hold Alt, and type the first line of Available Trades and the first line of Competing Trades.</p>
+<details class="pn" id="exact">
+<summary>Optional: exact orders from the game<small>You can skip this. The page already works from what traded on poe.ninja.</small></summary>
+<p class="hint" style="margin-top:14px">poe.ninja runs a few percent behind the game. For exact orders, and to see whether listing beats buying at once, open the Currency Exchange, pick the two currencies, hold Alt, and type the first line of Available Trades and the first line of Competing Trades.</p>
 <div id="ratios"></div>
-</div>
+</details>
 </div>
 <div class="col">
 <div class="pn" id="plan"></div>
@@ -233,7 +240,7 @@ let DATA=null,L={items:[],by:{}},COPY='';
 
 // ---- the exchange: two numbers per pair, both written as cheap per dear ----
 const typed=p=>{const r=(S.R[S.lg]||{})[p]||{};return Date.now()-(r.t||0)<216e5?r:{}};
-const mid0=p=>p==='ed'?L.ex:p==='cd'?L.chaos:L.ex/L.chaos;
+const mid0=p=>L.px&&L.px[p]||(p==='ed'?L.ex:p==='cd'?L.chaos:L.ex/L.chaos);  // each pair from its own market when the file has it
 function book(p){const r=typed(p),m=mid0(p);let a=r.a,c=r.c;if(a&&c&&a>c){const t=a;a=c;c=t}
   const lo=a||c||m,hi=c||a||m;return{lo:lo,hi:hi,est:!(a&&c),mid:(lo+hi)/2}}
 const step=k=>{const t=k*.01,m=Math.pow(10,Math.floor(Math.log10(t))),f=t/m;return Math.max(.01,(f>=5?5:f>=2?2:1)*m)};
@@ -251,10 +258,16 @@ function route(H,T,mode,via){const h={d:H.d||0,e:H.e||0,c:H.c||0},steps=[],o=KEY
   if(via){go(o.find(k=>k!==via),via);go(via,T)}else o.forEach(k=>go(k,T));
   const val=KEYS.reduce((v,k)=>v+(k===T?h[k]:h[k]*quote(k,T,'mid').r),0);
   return{h:h,steps:steps,val:val,est:steps.some(s=>s.est),id:steps.map(s=>s.f+s.t+s.have+'>'+s.want).join()}}
-function plan(H,T,mode){const direct=route(H,T,mode);let best=direct,alt=null;
-  KEYS.filter(k=>k!==T).forEach(v=>{const r=route(H,T,mode,v);if(r.id===direct.id||r.est||direct.est)return;r.via=v;
-    if(r.h[T]>best.h[T]&&r.h[T]>=best.h[T]*1.01)best=r;else if(r.val>direct.val*1.015&&(!alt||r.val>alt.val))alt=r});
-  best.alt=best===direct&&alt?{via:alt.via,gain:alt.val/direct.val-1}:null;return best}
+// a market is too thin for a trade that is more than a quarter of what it traded
+function thin(r){return r.steps.some(s=>{const v=L.pv&&L.pv[s.p];return v>0&&s.have*(s.f==='d'?1:quote(s.f,'d','mid').r)*4>v})}
+// Straight swaps, unless pooling or going through the third currency ends with at least 1% more of the wanted currency.
+// Two routes are only compared when both are priced the same way: all from the game (x) or all from poe.ninja (e), never mixed (m).
+// poe.ninja shows what traded, not what buyers and sellers ask, so on its prices a detour must be 8% ahead and its markets not thin.
+const kind=r=>r.steps.every(s=>s.est)?'e':r.steps.some(s=>s.est)?'m':'x';
+function plan(H,T,mode){const direct=route(H,T,mode),alts=[],kd=kind(direct);let best=direct;
+  KEYS.filter(k=>k!==T).forEach(v=>{const r=route(H,T,mode,v);if(r.id===direct.id||!r.steps.length)return;r.via=v;r.fair=kd!=='m'&&kind(r)===kd;alts.push(r);
+    if(r.fair&&r.h[T]>best.h[T]&&r.h[T]>=best.h[T]*1.01&&(kd==='x'||r.val>=direct.val*1.08&&!thin(r)))best=r});
+  best.others=(best===direct?[]:[direct]).concat(alts.filter(r=>r!==best));return best}
 const hold=()=>{const H={};KEYS.forEach(k=>H[k]=Math.floor(num(S.H[k])));return H};
 
 // ---- drawing ----
@@ -262,7 +275,7 @@ const rt=s=>s.sell?fr(s.want/s.have)+' : 1':'1 : '+fr(s.have/s.want);  // the ra
 function tk(s,n){return'<div class="tk'+(s.est?' est':'')+'"><div class="half"><small>I WANT</small><b>'+fi(s.want)+'</b> '+cur(s.t)+'</div><div class="half"><small>I HAVE</small><b>'+fi(s.have)+'</b> '+cur(s.f)+'</div><div class="meta">'+(n?'Step '+n+'. ':'')+'Ratio '+rt(s)+(s.est?', a poe.ninja estimate':'')+'</div></div>'}
 function big(h,T){const l=KEYS.filter(k=>k!==T&&h[k]>0).map(k=>fi(h[k])+' '+cur(k));
   return'<div class="big"><b>'+fi(h[T])+'</b> '+cur(T)+'</div>'+(l.length?'<div class="left">and '+l.join(', ')+' left over</div>':'')}
-function blk(title,tag,p,foot){return'<div class="blk"><div class="bh"><h3>'+title+'</h3>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>'+big(p.h,S.T)+p.steps.map((s,i)=>tk(s,p.steps.length>1?i+1:0)).join('')+'<p class="foot">'+foot+'</p></div>'}
+function blk(title,tag,p,foot){return'<div class="blk">'+(title?'<div class="bh"><h3>'+title+'</h3>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>':'')+big(p.h,S.T)+p.steps.map((s,i)=>tk(s,p.steps.length>1?i+1:0)).join('')+'<p class="foot">'+foot+'</p></div>'}
 function say(title,p){const l=KEYS.filter(k=>k!==S.T&&p.h[k]>0).map(k=>fi(p.h[k])+' '+N[k]);
   return title+': '+p.steps.map(s=>'I WANT '+fi(s.want)+' '+N[s.t]+', I HAVE '+fi(s.have)+' '+N[s.f]+' (ratio '+rt(s)+')').join(', then ')+'. Ends with '+fi(p.h[S.T])+' '+N[S.T]+(l.length?' and '+l.join(', ')+' left over':'')+'.'}
 function spark(f){const a=[1].concat(f),lo=Math.min.apply(0,a),hi=Math.max.apply(0,a),w=72,h=22;
@@ -273,32 +286,48 @@ function fdiv(name,deep){const it=L.by[name];if(!it||!(it[7]||[]).length||deep>3
   if(name===FULL.d)return f.map(()=>1);if(it[4]===FULL.d)return f;
   const g=fdiv(it[4],(deep||0)+1);if(!g||g.length<f.length)return null;const o=g.length-f.length;return f.map((x,i)=>x*g[i+o])}
 const put=(sel,v)=>{const i=$(sel);if(document.activeElement!==i)i.value=v||''};
+const mins=()=>Math.max(0,Math.round((Date.now()-Date.parse(L.read))/6e4));
+function how(p,src,T){const names=a=>a.map(k=>N[k]).join(' and ');
+  if(!p.via)return'Trade '+names(src)+' straight into '+N[T]+'.';
+  return(src.length>1?'Pool it in '+N[p.via]+' first: ':'Go through '+N[p.via]+': ')+names(src.filter(k=>k!==p.via))+' into '+N[p.via]+', then '+N[p.via]+' into '+N[T]+'.'}
+function versus(a,c,T){const lab=a.via?'Through '+N[a.via]:'Straight',dT=a.h[T]-c.h[T],dv=a.val/c.val-1;
+  if(a.fair===false)return dT>0?lab+' cannot be compared fairly yet, because only some of its ratios come from the game.':'';
+  if(dT<0)return lab+' would get '+fi(-dT)+' fewer '+N[T]+'.';
+  if(dT>0)return lab+' shows '+fi(dT)+' more '+N[T]+' on paper'+(thin(a)?', but that market is too thin for this amount.':' (about '+pc(dv).slice(1)+'), but that is inside the usual gap between buyers and sellers and it takes two orders, so it is not worth it.');
+  return dv>.005?lab+' would get the same '+fi(c.h[T])+' '+N[T]+' and only a little more change, so it is not worth a second order.':lab+' would not get you more.'}
+function trend(a,b){const fa=fdiv(FULL[a]),fb=fdiv(FULL[b]);if(!fa||!fb||fa.length!==fb.length)return'';const c=fa[fa.length-1]/fb[fb.length-1]-1;
+  return Math.abs(c)<.05?'':'Over the last 7 days '+N[a]+(c<0?' lost ':' gained ')+pc(Math.abs(c)).slice(1)+' against '+N[b]+'. That is what already happened, not a forecast.'}
 
 function rConvert(){KEYS.forEach(k=>put('#h-'+k,S.H[k]));
-  const H=hold(),T=S.T,src=KEYS.filter(k=>k!==T&&H[k]>0),used={};let html='';COPY='';
-  if(!KEYS.some(k=>H[k]>0))html='<p class="empty">Type what you have on the left. The orders to place show up here.</p>';
+  const H=hold(),T=S.T,src=KEYS.filter(k=>k!==T&&H[k]>0),tot=k=>KEYS.reduce((v,j)=>v+(j===k?H[j]:H[j]*quote(j,k,'mid').r),0);let html='';COPY='';
+  $('#worth').innerHTML=tot('d')>0?'All of it is worth about '+KEYS.map(k=>'<b>'+fv(tot(k))+'</b> '+cur(k)).join(', or ')+'.':'';
+  if(!KEYS.some(k=>H[k]>0))html='<p class="empty">Type what you have on the left. The best trade shows up here.</p>';
   else if(!src.length)html='<p class="empty">It is already all in '+N[T]+'.</p>';
-  else if(src.some(k=>!(quote(k,T,'now').k>0)))html='<p class="empty">There is no price for that swap yet. Type its two ratios from the game on the left, or press Refresh prices.</p>';
-  else{const A=plan(H,T,'list'),B=plan(H,T,'now');A.steps.concat(B.steps).forEach(s=>used[s.p]=1);
-    if(!B.steps.length&&!A.steps.length)html='<p class="empty">That is not enough to get 1 '+N[T]+' yet.</p>';
-    else if(A.steps.concat(B.steps).every(s=>s.est)){html=blk('Roughly','',B,'From poe.ninja prices, so the game will be a few percent off. Type the two numbers from the game on the left to get exact orders.');COPY=say('Roughly',B)}
-    else{const same=A.id===B.id,more=A.h[T]-B.h[T],g=A.val/B.val-1;
-      if(!same)html+=blk('List and wait','most value',A,'Place the order and let it fill. At this ratio it stands first in line.');
-      html+=blk('Right now','',B,'Fills at once while the stock at that ratio lasts. Anything past the stock waits as an order at the same ratio.');
-      html+=same?'<p class="note">The two ratios are too close together for a listed order to beat this.</p>':'<p class="note">Listing '+(more>0?'gets you <b>'+fi(more)+' more '+N[T]+'</b>, about '+pc(g)+' in total value.':'ends about <b>'+pc(g)+'</b> ahead in total value.')+'</p>';
-      const al=A.alt||B.alt;if(al)html+='<p class="note">Going through '+N[al.via]+' first would not get you more '+N[T]+', but it would leave about '+pc(al.gain)+' more in leftovers.</p>';
-      COPY=(same?'':say('List and wait',A)+'\n')+say('Right now',B)}
-    html+='<p class="note">Every order costs gold. The game shows the fee before you place it, and a plan with two steps pays it twice.</p>'}
+  else if(src.some(k=>!(quote(k,T,'now').k>0)))html='<p class="empty">There is no price for that swap yet. Press Refresh prices.</p>';
+  else{const A=plan(H,T,'list'),B=plan(H,T,'now'),all=A.steps.concat(B.steps),est=all.every(s=>s.est),main=est?B:A;
+    if(!all.length)html='<p class="empty">That is not enough to get 1 '+N[T]+' yet.</p>';
+    else{html='<div class="vd"><small>Best value right now</small><b>'+how(main,src,T)+'</b></div>';
+      if(est){html+=blk('','',B,'The going rate on poe.ninja, '+ago(mins())+' ago. The game shows its own ratio when you pick the two currencies, usually a few percent away: use the one the game shows.');COPY=say('Best value',B)}
+      else{const same=A.id===B.id,more=A.h[T]-B.h[T],g=A.val/B.val-1;
+        if(!same)html+=blk('List and wait','most value',A,'Place the order and let it fill. At this ratio it stands first in line.');
+        html+=blk('Right now','',B,'Fills at once while the stock at that ratio lasts. Anything past the stock waits as an order at the same ratio.');
+        if(same)html+='<p class="note">The two ratios are too close together for a listed order to beat this.</p>';
+        else if(g>0)html+='<p class="note">Listing '+(more>0?'gets you <b>'+fi(more)+' more '+N[T]+'</b>, about '+pc(g)+' in total value.':'ends about <b>'+pc(g)+'</b> ahead in total value.')+'</p>';
+        COPY=(same?'':say('List and wait',A)+'\n')+say('Right now',B)}
+      const why=main.others.map(r=>versus(r,main,T)).concat(thin(main)?'This is a large order for this market, so it can fill slowly or move the price.':'',src.map(k=>trend(k,T))).filter(Boolean);
+      html+=why.map(w=>'<p class="note">'+w+'</p>').join('');
+      html+='<p class="note">Every order costs gold. The game shows the fee before you place it.</p>'}}
   $('#plan').innerHTML='<div class="ph"><h2>Do this</h2>'+(COPY?'<button class="btn" id="copy">Copy steps</button>':'')+'</div>'+html;
-  PAIRS.forEach(p=>{const row=$('[data-row='+p+']'),r=typed(p),b=book(p),m=mid0(p),need=b.est&&used[p],mins=Math.round((Date.now()-(r.t||0))/6e4);
+  if(PAIRS.some(p=>typed(p).a||typed(p).c))$('#exact').open=true;
+  PAIRS.forEach(p=>{const row=$('[data-row='+p+']'),r=typed(p),b=book(p),m=mid0(p),mn=Math.round((Date.now()-(r.t||0))/6e4);
     row.querySelectorAll('input').forEach(i=>{i.placeholder=m>0?fr(m):'';if(document.activeElement!==i)i.value=r[i.dataset.s]?+r[i.dataset.s].toFixed(4):''});
     const off=!b.est&&m>0&&(b.mid>m*1.4||b.mid<m*.7);
-    row.classList.toggle('need',!!need||off);row.classList.toggle('set',!b.est&&!off);
-    row.querySelector('.rs').textContent=off?'That is far from the poe.ninja price of '+fr(m)+'. Check it is the right row.':b.est?(need?'Type both numbers for exact orders'+(m>0?'. poe.ninja says '+fr(m):''):m>0?'Using the poe.ninja price, '+fr(m):'No price yet'):'From the game'+(mins>=20?', typed '+ago(mins)+' ago':'')});
+    row.classList.toggle('need',off);row.classList.toggle('set',!b.est&&!off);
+    row.querySelector('.rs').textContent=off?'That is far from the poe.ninja price of '+fr(m)+'. Check it is the right row.':b.est?(m>0?'Using the poe.ninja price, '+fr(m):'No price yet'):'From the game'+(mn>=20?', typed '+ago(mn)+' ago':'')});
   const fe=fdiv(FULL.e),fc=fdiv(FULL.c),t=[],okf=f=>f&&f.every(x=>x>0);
-  if(okf(fe))t.push(['d','e',L.ex,fe.map(x=>1/x)]);
-  if(okf(fc))t.push(['d','c',L.chaos,fc.map(x=>1/x)]);
-  if(okf(fe)&&okf(fc)&&fe.length===fc.length)t.push(['c','e',L.ex/L.chaos,fc.map((x,i)=>x/fe[i])]);
+  if(okf(fe))t.push(['d','e',mid0('ed'),fe.map(x=>1/x)]);
+  if(okf(fc))t.push(['d','c',mid0('cd'),fc.map(x=>1/x)]);
+  if(okf(fe)&&okf(fc)&&fe.length===fc.length)t.push(['c','e',mid0('ec'),fc.map((x,i)=>x/fe[i])]);
   $('#week').innerHTML='<h2>The last 7 days</h2>'+(t.length?t.map(w=>{const z=w[3][w[3].length-1];return'<div class="wk"><div>1 '+cur(w[0])+' costs <b>'+fr(w[2])+'</b> '+cur(w[1])+'</div>'+spark(w[3])+'<div class="'+(z>=1?'up':'dn')+'">'+pc(z-1)+'</div></div>'}).join('')+'<p class="foot">From poe.ninja. Past movement, not a forecast.</p>':'<p class="empty">No price history loaded.</p>')}
 
 function rSell(){KEYS.forEach(k=>put('#s-'+k,S.sell[k]));const T=S.T,w=(k,m)=>k===T?1:quote(k,T,m).r;
@@ -352,7 +381,7 @@ function rLog(){const a=(S.log[S.lg]||[]),o=$('#logout');
     (a.length>1?'<p class="note">Since the first save: <b>'+(a[0].v<a[a.length-1].v?'\u2212':'+')+fx(Math.abs(a[0].v-a[a.length-1].v),2)+' Divine</b>.</p>':'')}
 
 function chip(){const c=$('#age');if(!L.read){c.textContent=DATA===null?'Loading prices':'No prices loaded';return}
-  const m=Math.max(0,Math.round((Date.now()-Date.parse(L.read))/6e4));c.textContent='poe.ninja prices, '+(m<1?'just read':ago(m)+' old');c.className='chip'+(m>180?' warn':'')}
+  const m=mins();c.textContent='poe.ninja prices, '+(m<1?'just read':ago(m)+' old');c.className='chip'+(m>180?' warn':'')}
 function render(){$$('.seg').forEach(sg=>{const k=sg.dataset.k,v=String(k==='x'?S.need.x:S[k]);$$('.seg[data-k='+k+'] button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
   $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));$$('section').forEach(s=>s.classList.toggle('on',s.id===S.tab));
   chip();({convert:rConvert,sell:rSell,buy:rBuy,pile:rPile,movers:rMovers,log:rLog}[S.tab]||rConvert)()}
