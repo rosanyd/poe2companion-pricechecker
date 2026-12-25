@@ -2,699 +2,700 @@
 # P lines: name | how a price may be written | worth in divine | traded volume in divine | what it does | the currency it trades against most
 # I lines, other things the exchange trades: name | worth in divine | traded volume in divine | group | the currency it trades against most
 league=Conquerors of Wraeclast
-read=2026-12-25 04:53
+read=2026-12-25 05:24
 unit=divine
 source=poe.ninja
-P|Orb of Alchemy|orb of alchemy,alchemy,alch|0.00356|314|Turns a normal or magic item into a rare item with 4 modifiers.|Chaos Orb
-P|Exalted Orb|exalted orb,exalted,ex,exa,exalt,exalts,exalteds|0.003202|12569|Adds one new random modifier to a rare item. The everyday trading currency.|Divine Orb
-P|Ancient Infuser|ancient infuser,ancient-infuser|0.09266|63|Changes a Tablet in an unpredictable way and corrupts it.|Chaos Orb
-P|Chaos Orb|chaos orb,chaos,c,chaoses|0.04106|233775|Removes one random modifier from a rare item and adds a new one.|Divine Orb
-P|Divine Orb|divine orb,divine,div,divines|1.0|233775|Rerolls the numbers on an item's modifiers. The big trading currency.|Chaos Orb
-P|Orb of Annulment|orb of annulment,annulment,annul|0.3798|14897|Removes one random modifier from an item.|Divine Orb
-P|Architect's Orb|architect's orb,architect's,architects-orb|0.9609|1392|A gamble on a corrupted item or jewel: it changes or is destroyed.|Chaos Orb
-P|Artificer's Orb|artificer's orb,artificer's,artificers|0.003412|34|Adds a socket to a weapon or armour.|Chaos Orb
-P|Artificer's Shard|artificer's shard,artificers-shard|0.002161|0|A piece of an Artificer's Orb.|Exalted Orb
-P|Orb of Augmentation|orb of augmentation,augmentation,aug|0.0007911|38|Adds one modifier to a magic item.|Chaos Orb
-P|Glassblower's Bauble|glassblower's bauble,bauble|0.007924|74|Raises the quality of a flask.|Chaos Orb
-P|Orb of Chance|orb of chance,chance|0.04969|953|A gamble on a normal item: it becomes a unique or is destroyed.|Divine Orb
-P|Chance Shard|chance shard,chance-shard|0.004096|1|A piece of an Orb of Chance.|Exalted Orb
-P|Core Destabiliser|core destabiliser,core-destabiliser|0.6043|713|A gamble on a Soul Core: it changes, with a chance to be destroyed.|Chaos Orb
-P|Crystallised Corruption|crystallised corruption,crystallised-corruption|0.4078|540|A gamble on a corrupted skill gem: it changes or is destroyed.|Chaos Orb
-P|Arcanist's Etcher|arcanist's etcher,etcher|0.004657|44|Raises the quality of a wand, staff or sceptre.|Chaos Orb
-P|Fracturing Orb|fracturing orb,fracturing,fracturing-orb|2.67|6627|Locks one random modifier in place on a rare item with 4 or more modifiers.|Chaos Orb
-P|Greater Regal Orb|greater regal orb,greater regal,greater-regal-orb|0.007232|50|A Regal Orb that rolls a higher-level modifier.|Chaos Orb
-P|Hinekora's Lock|hinekora's lock,hinekoras-lock|422.6|45575|Lets you see what the next currency will do to an item before you use it.|Divine Orb
-P|Kopec's Orb of Sacrifice|kopec's orb of sacrifice,kopecs-orb-of-sacrifice|0.09025|8|Upgrades a corruption enchantment on a rare armour.|Chaos Orb
-P|Lesser Jeweller's Orb|lesser jeweller's orb,lesser jeweller's,lesser-jewellers-orb|0.0002685|1|Gives a skill gem 3 support gem sockets.|Exalted Orb
-P|Perfect Chaos Orb|perfect chaos orb,perfect chaos,perfect-chaos-orb|2.32|11890|A Chaos Orb that rolls the highest-level modifiers.|Divine Orb
-P|Perfect Exalted Orb|perfect exalted orb,perfect exalted,perfect-exalted-orb|2.15|13395|An Exalted Orb that rolls the highest-level modifiers.|Divine Orb
-P|Perfect Jeweller's Orb|perfect jeweller's orb,perfect jeweller's,perfect-jewellers-orb|0.428|4235|Gives a skill gem 5 support gem sockets.|Chaos Orb
-P|Perfect Regal Orb|perfect regal orb,perfect regal,perfect-regal-orb|0.0572|291|A Regal Orb that rolls the highest-level modifier.|Chaos Orb
-P|Regal Orb|regal orb,regal,regals|0.002875|86|Turns a magic item into a rare item and adds one modifier.|Chaos Orb
-P|Armourer's Scrap|armourer's scrap,scrap|0.006131|555|Raises the quality of an armour piece.|Chaos Orb
-P|Vaal Arcanist's Infuser|vaal arcanist's infuser,vaal-arcanists-infuser|0.002007|0|Raises the quality of a wand, staff or sceptre (a Vaal version).|Exalted Orb
-P|Vaal Armourer's Infuser|vaal armourer's infuser,vaal-armourers-infuser|0.07105|218|Raises the quality of an armour piece (a Vaal version).|Chaos Orb
-P|Vaal Blacksmith's Infuser|vaal blacksmith's infuser,vaal-blacksmiths-infuser|0.7522|1438|Raises the quality of a martial weapon (a Vaal version).|Chaos Orb
-P|Vaal Cultivation Orb|vaal cultivation orb,vaal cultivation,vaal-cultivation-orb|0.7301|1076|Replaces up to 2 modifiers on a corrupted Vaal unique.|Chaos Orb
-P|Vaal Siphoner|vaal siphoner,vaal-siphoner|0.0005847|0||Exalted Orb
-P|Cryptic Key|cryptic key,cryptic-key|0.2949|482|Lets a Strongbox be opened one more time.|Chaos Orb
-P|Gemcutter's Prism|gemcutter's prism,gcp|0.009029|289|Raises the quality of a skill gem.|Chaos Orb
-P|Greater Chaos Orb|greater chaos orb,greater chaos,greater-chaos-orb|0.1191|2943|A Chaos Orb that rolls higher-level modifiers.|Chaos Orb
-P|Greater Exalted Orb|greater exalted orb,greater exalted,greater-exalted-orb|0.0194|547|An Exalted Orb that rolls higher-level modifiers.|Divine Orb
-P|Greater Jeweller's Orb|greater jeweller's orb,greater jeweller's,greater-jewellers-orb|0.004679|24|Gives a skill gem 4 support gem sockets.|Chaos Orb
-P|Greater Orb of Augmentation|greater orb of augmentation,greater-orb-of-augmentation|0.001022|24|An Orb of Augmentation that rolls a higher-level modifier.|Exalted Orb
-P|Greater Orb of Transmutation|greater orb of transmutation,greater-orb-of-transmutation|0.0008577|11|An Orb of Transmutation that rolls a higher-level modifier.|Exalted Orb
-P|Kamasa's Orb of Sacrifice|kamasa's orb of sacrifice,kamasas-orb-of-sacrifice|0.4877|73|Upgrades a corruption enchantment on a rare amulet, ring or belt.|Chaos Orb
-P|Mirror of Kalandra|mirror of kalandra,mirror|1972.0|62450|Makes a copy of an item. The rarest currency.|Divine Orb
-P|Orb of Extraction|orb of extraction,extraction,orb-of-extraction|1.96|953|Destroys an item and gives back what is socketed in it.|Chaos Orb
-P|Perfect Orb of Augmentation|perfect orb of augmentation,perfect-orb-of-augmentation|0.1815|5533|An Orb of Augmentation that rolls the highest-level modifier.|Divine Orb
-P|Perfect Orb of Transmutation|perfect orb of transmutation,perfect-orb-of-transmutation|0.0543|599|An Orb of Transmutation that rolls the highest-level modifier.|Chaos Orb
-P|Regal Shard|regal shard,regal-shard|0.0008005|0|A piece of a Regal Orb.|Exalted Orb
-P|Transmutation Shard|transmutation shard,transmutation-shard|0.004483|0||Exalted Orb
-P|Orb of Transmutation|orb of transmutation,transmutation,transmute|0.0008573|25|Turns a normal item into a magic item with 1 modifier.|Chaos Orb
-P|Vaal Catalysing Infuser|vaal catalysing infuser,vaal-catalysing-infuser|1.37|864|Raises the quality of a ring or amulet (a Vaal version).|Divine Orb
-P|Vaal Orb|vaal orb,vaal,vaals|0.01476|1499|Changes an item in an unpredictable way and corrupts it (no more crafting).|Divine Orb
-P|Blacksmith's Whetstone|blacksmith's whetstone,whetstone|0.005798|241|Raises the quality of a martial weapon.|Chaos Orb
-P|Scroll of Wisdom|scroll of wisdom,wisdom|2.809e-05|3|Identifies an item.|Exalted Orb
-P|Yaomac's Orb of Sacrifice|yaomac's orb of sacrifice,yaomacs-orb-of-sacrifice|0.01484|0|Upgrades a corruption enchantment on a rare weapon or quiver.|Exalted Orb
-P|Yugul's Orb of Sacrifice|yugul's orb of sacrifice,yuguls-orb-of-sacrifice|0.01129|0|Upgrades a corruption enchantment on a rare jewel.|Exalted Orb
-I|Omen of Abyssal Echoes|2.34|14056|Omens|Chaos Orb
-I|Omen of Chance|10.51|3042|Omens|Divine Orb
-I|Omen of Dextral Annulment|4.64|6777|Omens|Divine Orb
-I|Omen of Dextral Crystallisation|0.2318|606|Omens|Chaos Orb
-I|Omen of Dextral Erasure|4.67|7233|Omens|Divine Orb
-I|Omen of Gambling|0.00211|1|Omens|Exalted Orb
-I|Omen of Greater Exaltation|0.01338|125|Omens|Chaos Orb
-I|Omen of Light|13.88|46189|Omens|Divine Orb
-I|Omen of Refreshment|0.001153|1|Omens|Exalted Orb
-I|Omen of Reinforcements|2.45|4|Omens|Divine Orb
-I|Omen of Sinistral Annulment|5.51|8728|Omens|Divine Orb
-I|Omen of Sinistral Crystallisation|0.1985|516|Omens|Chaos Orb
-I|Omen of Sinistral Exaltation|0.03781|171|Omens|Chaos Orb
-I|Omen of Sinistral Necromancy|0.4776|3192|Omens|Chaos Orb
-I|Omen of the Hunt|13.88|39|Omens|Divine Orb
-I|Omen of the Liege|0.001863|2|Omens|Exalted Orb
-I|Omen of Secret Compartments|11.5|23|Omens|Divine Orb
-I|Omen of Answered Prayers|0.03842|0|Omens|Exalted Orb
-I|Medved's Saga|0.2582|322|Omens|Chaos Orb
-I|Olroth's Saga|0.2964|326|Omens|Chaos Orb
-I|Omen of Amelioration|0.1124|928|Omens|Chaos Orb
-I|Omen of Bartering|0.02621|294|Omens|Divine Orb
-I|Omen of Catalysing Exaltation|0.07344|183|Omens|Chaos Orb
-I|Omen of Chaotic Effectiveness|38.67|19|Omens|Divine Orb
+P|Orb of Alchemy|orb of alchemy,alchemy,alch|0.003586|327|Turns a normal or magic item into a rare item with 4 modifiers.|Chaos Orb
+P|Exalted Orb|exalted orb,exalted,ex,exa,exalt,exalts,exalteds|0.003179|12867|Adds one new random modifier to a rare item. The everyday trading currency.|Divine Orb
+P|Ancient Infuser|ancient infuser,ancient-infuser|0.09272|71|Changes a Tablet in an unpredictable way and corrupts it.|Chaos Orb
+P|Chaos Orb|chaos orb,chaos,c,chaoses|0.04121|244669|Removes one random modifier from a rare item and adds a new one.|Divine Orb
+P|Divine Orb|divine orb,divine,div,divines|1.0|244669|Rerolls the numbers on an item's modifiers. The big trading currency.|Chaos Orb
+P|Orb of Annulment|orb of annulment,annulment,annul|0.3797|15540|Removes one random modifier from an item.|Divine Orb
+P|Architect's Orb|architect's orb,architect's,architects-orb|0.9563|1429|A gamble on a corrupted item or jewel: it changes or is destroyed.|Chaos Orb
+P|Artificer's Orb|artificer's orb,artificer's,artificers|0.003052|30|Adds a socket to a weapon or armour.|Chaos Orb
+P|Artificer's Shard|artificer's shard,artificers-shard|0.002104|0|A piece of an Artificer's Orb.|Exalted Orb
+P|Orb of Augmentation|orb of augmentation,augmentation,aug|0.0007918|41|Adds one modifier to a magic item.|Chaos Orb
+P|Glassblower's Bauble|glassblower's bauble,bauble|0.007987|76|Raises the quality of a flask.|Chaos Orb
+P|Orb of Chance|orb of chance,chance|0.04982|920|A gamble on a normal item: it becomes a unique or is destroyed.|Divine Orb
+P|Chance Shard|chance shard,chance-shard|0.004058|1|A piece of an Orb of Chance.|Exalted Orb
+P|Core Destabiliser|core destabiliser,core-destabiliser|0.6085|776|A gamble on a Soul Core: it changes, with a chance to be destroyed.|Chaos Orb
+P|Crystallised Corruption|crystallised corruption,crystallised-corruption|0.4105|558|A gamble on a corrupted skill gem: it changes or is destroyed.|Chaos Orb
+P|Arcanist's Etcher|arcanist's etcher,etcher|0.005169|57|Raises the quality of a wand, staff or sceptre.|Chaos Orb
+P|Fracturing Orb|fracturing orb,fracturing,fracturing-orb|2.67|6894|Locks one random modifier in place on a rare item with 4 or more modifiers.|Chaos Orb
+P|Greater Regal Orb|greater regal orb,greater regal,greater-regal-orb|0.006954|54|A Regal Orb that rolls a higher-level modifier.|Chaos Orb
+P|Hinekora's Lock|hinekora's lock,hinekoras-lock|419.1|47636|Lets you see what the next currency will do to an item before you use it.|Divine Orb
+P|Kopec's Orb of Sacrifice|kopec's orb of sacrifice,kopecs-orb-of-sacrifice|0.0886|8|Upgrades a corruption enchantment on a rare armour.|Chaos Orb
+P|Lesser Jeweller's Orb|lesser jeweller's orb,lesser jeweller's,lesser-jewellers-orb|0.0002868|1|Gives a skill gem 3 support gem sockets.|Exalted Orb
+P|Perfect Chaos Orb|perfect chaos orb,perfect chaos,perfect-chaos-orb|2.31|11954|A Chaos Orb that rolls the highest-level modifiers.|Divine Orb
+P|Perfect Exalted Orb|perfect exalted orb,perfect exalted,perfect-exalted-orb|2.13|14024|An Exalted Orb that rolls the highest-level modifiers.|Divine Orb
+P|Perfect Jeweller's Orb|perfect jeweller's orb,perfect jeweller's,perfect-jewellers-orb|0.4351|4567|Gives a skill gem 5 support gem sockets.|Chaos Orb
+P|Perfect Regal Orb|perfect regal orb,perfect regal,perfect-regal-orb|0.05891|292|A Regal Orb that rolls the highest-level modifier.|Chaos Orb
+P|Regal Orb|regal orb,regal,regals|0.003002|91|Turns a magic item into a rare item and adds one modifier.|Chaos Orb
+P|Armourer's Scrap|armourer's scrap,scrap|0.006299|588|Raises the quality of an armour piece.|Chaos Orb
+P|Vaal Arcanist's Infuser|vaal arcanist's infuser,vaal-arcanists-infuser|0.001916|0|Raises the quality of a wand, staff or sceptre (a Vaal version).|Exalted Orb
+P|Vaal Armourer's Infuser|vaal armourer's infuser,vaal-armourers-infuser|0.07045|234|Raises the quality of an armour piece (a Vaal version).|Chaos Orb
+P|Vaal Blacksmith's Infuser|vaal blacksmith's infuser,vaal-blacksmiths-infuser|0.7792|1597|Raises the quality of a martial weapon (a Vaal version).|Chaos Orb
+P|Vaal Cultivation Orb|vaal cultivation orb,vaal cultivation,vaal-cultivation-orb|0.7262|1136|Replaces up to 2 modifiers on a corrupted Vaal unique.|Chaos Orb
+P|Vaal Siphoner|vaal siphoner,vaal-siphoner|0.0005694|0||Exalted Orb
+P|Cryptic Key|cryptic key,cryptic-key|0.2947|508|Lets a Strongbox be opened one more time.|Chaos Orb
+P|Gemcutter's Prism|gemcutter's prism,gcp|0.00928|314|Raises the quality of a skill gem.|Chaos Orb
+P|Greater Chaos Orb|greater chaos orb,greater chaos,greater-chaos-orb|0.1196|3106|A Chaos Orb that rolls higher-level modifiers.|Chaos Orb
+P|Greater Exalted Orb|greater exalted orb,greater exalted,greater-exalted-orb|0.01678|492|An Exalted Orb that rolls higher-level modifiers.|Chaos Orb
+P|Greater Jeweller's Orb|greater jeweller's orb,greater jeweller's,greater-jewellers-orb|0.004668|25|Gives a skill gem 4 support gem sockets.|Chaos Orb
+P|Greater Orb of Augmentation|greater orb of augmentation,greater-orb-of-augmentation|0.001029|26|An Orb of Augmentation that rolls a higher-level modifier.|Exalted Orb
+P|Greater Orb of Transmutation|greater orb of transmutation,greater-orb-of-transmutation|0.0008173|11|An Orb of Transmutation that rolls a higher-level modifier.|Exalted Orb
+P|Kamasa's Orb of Sacrifice|kamasa's orb of sacrifice,kamasas-orb-of-sacrifice|0.4984|78|Upgrades a corruption enchantment on a rare amulet, ring or belt.|Chaos Orb
+P|Mirror of Kalandra|mirror of kalandra,mirror|1968.0|60338|Makes a copy of an item. The rarest currency.|Divine Orb
+P|Orb of Extraction|orb of extraction,extraction,orb-of-extraction|2.0|1012|Destroys an item and gives back what is socketed in it.|Chaos Orb
+P|Perfect Orb of Augmentation|perfect orb of augmentation,perfect-orb-of-augmentation|0.1833|5844|An Orb of Augmentation that rolls the highest-level modifier.|Divine Orb
+P|Perfect Orb of Transmutation|perfect orb of transmutation,perfect-orb-of-transmutation|0.05546|622|An Orb of Transmutation that rolls the highest-level modifier.|Chaos Orb
+P|Regal Shard|regal shard,regal-shard|0.0007947|0|A piece of a Regal Orb.|Exalted Orb
+P|Transmutation Shard|transmutation shard,transmutation-shard|0.004451|0||Exalted Orb
+P|Orb of Transmutation|orb of transmutation,transmutation,transmute|0.0008595|27|Turns a normal item into a magic item with 1 modifier.|Chaos Orb
+P|Vaal Catalysing Infuser|vaal catalysing infuser,vaal-catalysing-infuser|1.35|819|Raises the quality of a ring or amulet (a Vaal version).|Divine Orb
+P|Vaal Orb|vaal orb,vaal,vaals|0.0155|1606|Changes an item in an unpredictable way and corrupts it (no more crafting).|Divine Orb
+P|Blacksmith's Whetstone|blacksmith's whetstone,whetstone|0.005768|248|Raises the quality of a martial weapon.|Chaos Orb
+P|Scroll of Wisdom|scroll of wisdom,wisdom|2.906e-05|3|Identifies an item.|Exalted Orb
+P|Yaomac's Orb of Sacrifice|yaomac's orb of sacrifice,yaomacs-orb-of-sacrifice|0.01333|0|Upgrades a corruption enchantment on a rare weapon or quiver.|Exalted Orb
+P|Yugul's Orb of Sacrifice|yugul's orb of sacrifice,yuguls-orb-of-sacrifice|0.0109|0|Upgrades a corruption enchantment on a rare jewel.|Exalted Orb
+I|Omen of Abyssal Echoes|2.33|14641|Omens|Chaos Orb
+I|Omen of Chance|10.41|3668|Omens|Divine Orb
+I|Omen of Dextral Annulment|4.62|7040|Omens|Divine Orb
+I|Omen of Dextral Crystallisation|0.2265|652|Omens|Chaos Orb
+I|Omen of Dextral Erasure|4.61|7542|Omens|Divine Orb
+I|Omen of Gambling|0.001997|2|Omens|Exalted Orb
+I|Omen of Greater Exaltation|0.01327|131|Omens|Chaos Orb
+I|Omen of Light|13.68|47238|Omens|Divine Orb
+I|Omen of Refreshment|0.001096|1|Omens|Exalted Orb
+I|Omen of Reinforcements|2.4|4|Omens|Divine Orb
+I|Omen of Sinistral Annulment|5.43|9022|Omens|Divine Orb
+I|Omen of Sinistral Crystallisation|0.1959|529|Omens|Chaos Orb
+I|Omen of Sinistral Exaltation|0.03755|176|Omens|Chaos Orb
+I|Omen of Sinistral Necromancy|0.4732|3356|Omens|Chaos Orb
+I|Omen of the Hunt|14.06|38|Omens|Divine Orb
+I|Omen of the Liege|0.001838|2|Omens|Exalted Orb
+I|Omen of Secret Compartments|10.94|29|Omens|Divine Orb
+I|Medved's Saga|0.2702|348|Omens|Chaos Orb
+I|Olroth's Saga|0.3202|359|Omens|Chaos Orb
+I|Omen of Amelioration|0.1117|968|Omens|Chaos Orb
+I|Omen of Bartering|0.02607|316|Omens|Divine Orb
+I|Omen of Catalysing Exaltation|0.07319|192|Omens|Chaos Orb
+I|Omen of Chaotic Effectiveness|39.0|6|Omens|Divine Orb
 I|Omen of Chaotic Monsters|24.0|8|Omens|Divine Orb
 I|Omen of Chaotic Rarity|38.0|19|Omens|Divine Orb
-I|Omen of Dextral Exaltation|0.02864|135|Omens|Chaos Orb
-I|Omen of Dextral Necromancy|0.1914|1268|Omens|Chaos Orb
-I|Omen of Putrefaction|0.0365|67|Omens|Chaos Orb
-I|Omen of Resurgence|0.01374|56|Omens|Chaos Orb
-I|Omen of Sanctification|0.6192|274|Omens|Chaos Orb
-I|Omen of Sinistral Erasure|5.48|8905|Omens|Divine Orb
-I|Omen of the Ancients|0.02075|61|Omens|Chaos Orb
-I|Omen of the Blackblooded|0.03266|14|Omens|Exalted Orb
-I|Omen of the Blessed|0.1647|256|Omens|Chaos Orb
-I|Omen of the Sovereign|0.001043|0|Omens|Exalted Orb
-I|Omen of Whittling|3.95|37859|Omens|Divine Orb
-I|Uhtred's Saga|0.4855|853|Omens|Chaos Orb
-I|Vorana's Saga|0.07342|46|Omens|Chaos Orb
-I|An Audience with the King|0.6962|2056|Fragments|Chaos Orb
-I|Azmeri Reliquary Key|177.1|295|Fragments|Divine Orb
-I|Breachlord Sac|5.35|3534|Fragments|Divine Orb
-I|Call of the Shadows|0.01963|176|Fragments|Chaos Orb
-I|Ancient Crisis Fragment|2.47|4560|Fragments|Chaos Orb
-I|Cowardly Fate|0.2372|156|Fragments|Chaos Orb
-I|Deadly Fate|0.2641|181|Fragments|Chaos Orb
-I|Faded Crisis Fragment|2.68|5095|Fragments|Chaos Orb
-I|Kulemak's Invitation|3.14|4551|Fragments|Chaos Orb
-I|Olroth's Reliquary Key|2.5|16|Fragments|Divine Orb
-I|Origin Cradle|0.5012|527|Fragments|Chaos Orb
-I|Raven's Reflection|3.61|5157|Fragments|Divine Orb
-I|Sevira's Second Signet|3.09|2784|Fragments|Chaos Orb
-I|Sevira's Third Signet|2.49|2324|Fragments|Chaos Orb
-I|Simulacrum|9.91|4275|Fragments|Divine Orb
-I|The Trialmaster's Reliquary Key|9.03|54|Fragments|Divine Orb
-I|The Triskelion Reforged|0.1205|20|Fragments|Chaos Orb
-I|Twilight Reliquary Key|0.04266|65|Fragments|Chaos Orb
-I|Zarokh's Reliquary Key: Against the Darkness|50.2|126|Fragments|Divine Orb
-I|Tangmazu's Reliquary Key|92.64|1035|Fragments|Divine Orb
-I|Head of the King|2.18|5120|Fragments|Chaos Orb
-I|Origin Core|1.67|998|Fragments|Divine Orb
-I|Origin Spark|0.8951|966|Fragments|Chaos Orb
-I|Ritualistic Reliquary Key|0.5893|10|Fragments|Chaos Orb
-I|Sevira's First Signet|2.21|2142|Fragments|Chaos Orb
-I|Shattered Triskelion|0.07824|32|Fragments|Chaos Orb
-I|Simulacrum Splinter|0.03131|1305|Fragments|Chaos Orb
-I|The Arbiter's Reliquary Key|9.61|144|Fragments|Divine Orb
-I|Victorious Fate|0.2317|157|Fragments|Chaos Orb
-I|Weathered Crisis Fragment|2.61|4902|Fragments|Chaos Orb
-I|Xesht's Reliquary Key|5.71|20|Fragments|Divine Orb
-I|Bloodbound Essence|1.22|6|Essences|Chaos Orb
-I|Essence of Battle|0.002668|0|Essences|Exalted Orb
-I|Essence of Delirium|0.08276|19|Essences|Chaos Orb
-I|Essence of Electricity|0.003072|0|Essences|Exalted Orb
-I|Essence of Enhancement|0.01711|0|Essences|Exalted Orb
-I|Essence of Flames|0.005295|0|Essences|Exalted Orb
-I|Essence of Insulation|0.006885|0|Essences|Exalted Orb
-I|Essence of Ruin|0.01521|0|Essences|Exalted Orb
-I|Essence of Sorcery|0.01339|0|Essences|Exalted Orb
-I|Essence of the Breach|0.1685|148|Essences|Chaos Orb
-I|Essence of the Infinite|0.01164|0|Essences|Exalted Orb
-I|Greater Essence of Alacrity|0.002381|0|Essences|Exalted Orb
-I|Greater Essence of Command|0.00627|3|Essences|Exalted Orb
-I|Greater Essence of Enhancement|0.001587|1|Essences|Exalted Orb
-I|Greater Essence of Flames|0.001881|0|Essences|Exalted Orb
-I|Greater Essence of Grounding|0.005212|4|Essences|Exalted Orb
-I|Greater Essence of Ice|0.001804|0|Essences|Exalted Orb
-I|Greater Essence of Insulation|0.005348|4|Essences|Exalted Orb
-I|Greater Essence of Opulence|0.09436|160|Essences|Chaos Orb
-I|Greater Essence of Ruin|0.01399|6|Essences|Exalted Orb
-I|Greater Essence of Sorcery|0.001521|0|Essences|Exalted Orb
-I|Greater Essence of the Body|0.001641|1|Essences|Exalted Orb
-I|Lesser Essence of Command|0.009834|0|Essences|Exalted Orb
-I|Lesser Essence of Ice|0.002744|0|Essences|Exalted Orb
-I|Lesser Essence of Ruin|0.04106|0|Essences|Chaos Orb
-I|Perfect Essence of Abrasion|0.01011|4|Essences|Exalted Orb
-I|Perfect Essence of Alacrity|0.003966|0|Essences|Exalted Orb
-I|Perfect Essence of Battle|0.1053|178|Essences|Chaos Orb
-I|Perfect Essence of Command|0.02316|6|Essences|Exalted Orb
-I|Perfect Essence of Electricity|0.0107|2|Essences|Exalted Orb
-I|Perfect Essence of Enhancement|0.06331|88|Essences|Chaos Orb
-I|Perfect Essence of Haste|0.0552|27|Essences|Exalted Orb
-I|Perfect Essence of Opulence|0.0463|14|Essences|Chaos Orb
-I|Perfect Essence of Ruin|0.003074|0|Essences|Exalted Orb
-I|Perfect Essence of Thawing|0.001818|0|Essences|Exalted Orb
-I|Perfect Essence of the Body|0.002005|0|Essences|Exalted Orb
-I|Perfect Essence of the Infinite|0.01256|9|Essences|Exalted Orb
-I|Essence of Abrasion|0.08532|4|Essences|Exalted Orb
-I|Essence of Alacrity|0.003305|0|Essences|Exalted Orb
-I|Essence of Command|0.01685|0|Essences|Exalted Orb
-I|Essence of Grounding|0.008044|0|Essences|Exalted Orb
-I|Essence of Haste|0.0231|1|Essences|Exalted Orb
-I|Essence of Horror|0.8483|436|Essences|Chaos Orb
-I|Essence of Hysteria|0.6225|282|Essences|Chaos Orb
-I|Essence of Ice|0.004854|0|Essences|Exalted Orb
-I|Essence of Insanity|0.1673|41|Essences|Chaos Orb
-I|Essence of Opulence|0.1282|4|Essences|Exalted Orb
-I|Essence of Seeking|0.01349|0|Essences|Exalted Orb
-I|Essence of Thawing|0.008415|0|Essences|Exalted Orb
-I|Essence of the Abyss|0.0243|25|Essences|Exalted Orb
-I|Essence of the Body|0.02983|2|Essences|Exalted Orb
-I|Essence of the Mind|0.001455|0|Essences|Exalted Orb
-I|Essence of the Sanguar|0.2754|1|Essences|Chaos Orb
-I|Lesser Essence of Alacrity|0.003842|0|Essences|Exalted Orb
-I|Lesser Essence of Opulence|0.02363|0|Essences|Exalted Orb
-I|Lesser Essence of the Mind|0.001067|0|Essences|Exalted Orb
-I|Greater Essence of Abrasion|0.007779|9|Essences|Exalted Orb
-I|Greater Essence of Battle|0.0004366|0|Essences|Exalted Orb
-I|Greater Essence of Electricity|0.002078|0|Essences|Exalted Orb
-I|Greater Essence of Haste|0.02569|24|Essences|Exalted Orb
-I|Greater Essence of Seeking|0.01234|2|Essences|Chaos Orb
-I|Greater Essence of Thawing|0.004604|3|Essences|Exalted Orb
-I|Greater Essence of the Infinite|0.002588|0|Essences|Exalted Orb
-I|Greater Essence of the Mind|0.0004846|0|Essences|Exalted Orb
-I|Lesser Essence of Abrasion|0.03417|2|Essences|Exalted Orb
-I|Lesser Essence of Electricity|0.006556|0|Essences|Exalted Orb
-I|Lesser Essence of Enhancement|0.00191|0|Essences|Exalted Orb
-I|Lesser Essence of Flames|0.001921|0|Essences|Exalted Orb
-I|Lesser Essence of Grounding|0.003759|0|Essences|Exalted Orb
-I|Lesser Essence of Haste|0.004657|0|Essences|Exalted Orb
-I|Lesser Essence of Insulation|0.001671|0|Essences|Exalted Orb
-I|Lesser Essence of Seeking|0.01423|0|Essences|Exalted Orb
-I|Lesser Essence of Sorcery|0.006998|0|Essences|Exalted Orb
-I|Lesser Essence of Thawing|0.005676|0|Essences|Exalted Orb
-I|Lesser Essence of the Body|0.006391|0|Essences|Exalted Orb
-I|Lesser Essence of the Infinite|0.01687|0|Essences|Exalted Orb
-I|Perfect Essence of Flames|0.007272|2|Essences|Exalted Orb
-I|Perfect Essence of Grounding|0.02257|10|Essences|Exalted Orb
-I|Perfect Essence of Ice|0.006617|1|Essences|Exalted Orb
-I|Perfect Essence of Insulation|0.002863|0|Essences|Exalted Orb
-I|Perfect Essence of Seeking|0.007704|1|Essences|Exalted Orb
-I|Perfect Essence of Sorcery|0.003961|1|Essences|Exalted Orb
-I|Perfect Essence of the Mind|0.01128|7|Essences|Exalted Orb
-I|Adept Rune|0.01817|0|Runes|Exalted Orb
-I|Aldur's Legacy|162.2|25197|Runes|Divine Orb
-I|Ancient Rune of Animosity|0.003202|0|Runes|Exalted Orb
-I|Ancient Rune of Blades|0.007143|0|Runes|Exalted Orb
-I|Ancient Rune of Control|0.001334|0|Runes|Exalted Orb
-I|Ancient Rune of Decay|0.00262|0|Runes|Exalted Orb
-I|Ancient Rune of Detonation|0.04106|0|Runes|Chaos Orb
-I|Ancient Rune of Discovery|0.009794|0|Runes|Exalted Orb
-I|Ancient Rune of Dueling|0.01671|0|Runes|Exalted Orb
-I|Ancient Rune of Mechanism|0.01164|0|Runes|Exalted Orb
-I|Ancient Rune of Prowess|0.001601|0|Runes|Exalted Orb
-I|Ancient Rune of Retaliation|0.02262|0|Runes|Exalted Orb
-I|Ancient Rune of Shattering|0.01253|0|Runes|Exalted Orb
-I|Ancient Rune of Splinters|0.009675|1|Runes|Exalted Orb
-I|Ancient Rune of the Horde|0.01263|0|Runes|Exalted Orb
-I|Ancient Rune of the Titan|0.01057|0|Runes|Exalted Orb
-I|Astrid's Creativity|1.59|1173|Runes|Chaos Orb
-I|Betrayal of Aldur|0.0685|9|Runes|Chaos Orb
-I|Body Rune|0.03801|3|Runes|Exalted Orb
-I|Breath of Aldur|0.01613|0|Runes|Exalted Orb
-I|Cadigan's Epiphany|0.4271|106|Runes|Chaos Orb
-I|Ancient Rune of Extraction|0.01275|0|Runes|Exalted Orb
-I|Ancient Rune of Witchcraft|0.02041|1|Runes|Exalted Orb
-I|Countess Seske's Rune of Archery|0.07355|19|Runes|Chaos Orb
-I|Courtesan Mannan's Rune of Cruelty|0.03058|7|Runes|Exalted Orb
-I|Craiceann's Rune of Recovery|0.006678|0|Runes|Exalted Orb
-I|Craiceann's Rune of Warding|0.05936|20|Runes|Exalted Orb
-I|Emergent Possibility|6.71|173|Runes|Divine Orb
-I|Farrul's Rune of the Chase|0.1598|143|Runes|Chaos Orb
-I|Farrul's Rune of the Hunt|0.03188|13|Runes|Exalted Orb
-I|Fenumus' Rune of Agony|0.03607|12|Runes|Exalted Orb
-I|Fenumus' Rune of Draining|0.01846|2|Runes|Exalted Orb
-I|Fenumus' Rune of Spinning|0.02063|3|Runes|Exalted Orb
-I|Glacial Rune|0.01322|1|Runes|Exalted Orb
-I|Greater Adept Rune|0.005169|1|Runes|Exalted Orb
-I|Greater Desert Rune|0.002635|2|Runes|Exalted Orb
-I|Greater Inspiration Rune|0.001109|0|Runes|Exalted Orb
-I|Greater Resolve Rune|0.004668|1|Runes|Exalted Orb
-I|Greater Robust Rune|0.01836|18|Runes|Exalted Orb
-I|Greater Rune of Leadership|0.6967|65|Runes|Chaos Orb
-I|Greater Rune of Nobility|0.2592|13|Runes|Chaos Orb
-I|Greater Stone Rune|0.0005464|0|Runes|Exalted Orb
-I|Inspiration Rune|0.01009|0|Runes|Exalted Orb
-I|Iron Rune|0.06484|11|Runes|Exalted Orb
-I|Kolr's Hunt|0.3634|136|Runes|Chaos Orb
-I|Lesser Desert Rune|0.003909|0|Runes|Exalted Orb
-I|Lesser Rebirth Rune|0.004202|0|Runes|Exalted Orb
-I|Lesser Resolve Rune|0.0182|1|Runes|Exalted Orb
-I|Lesser Ward Rune|0.02259|0|Runes|Exalted Orb
-I|Masterwork Rune|0.483|2066|Runes|Chaos Orb
-I|Medved's Tending|0.09977|5|Runes|Chaos Orb
-I|Perfect Adept Rune|1.56|26|Runes|Divine Orb
-I|Perfect Body Rune|1.4|267|Runes|Chaos Orb
-I|Perfect Charging Rune|1.6|1|Runes|Divine Orb
-I|Perfect Desert Rune|1.55|119|Runes|Divine Orb
-I|Perfect Glacial Rune|1.34|78|Runes|Chaos Orb
-I|Perfect Inspiration Rune|1.35|11|Runes|Chaos Orb
-I|Perfect Mind Rune|1.38|45|Runes|Chaos Orb
-I|Perfect Stone Rune|1.47|6|Runes|Chaos Orb
-I|Perfect Storm Rune|1.35|104|Runes|Chaos Orb
-I|Resolve Rune|0.01073|0|Runes|Exalted Orb
-I|Robust Rune|0.01413|1|Runes|Exalted Orb
-I|Rune of Liberation|0.04542|6|Runes|Exalted Orb
-I|Rune of Consistency|0.008833|0|Runes|Exalted Orb
-I|Rune of Foundations|0.1627|38|Runes|Chaos Orb
-I|Rune of the Blossom|0.02108|2|Runes|Exalted Orb
-I|Saqawal's Rune of Erosion|0.02503|2|Runes|Exalted Orb
-I|Saqawal's Rune of the Sky|0.0652|32|Runes|Chaos Orb
-I|Serle's Triumph|0.5602|62|Runes|Chaos Orb
-I|Storm Rune|0.01063|2|Runes|Exalted Orb
-I|Thane Girt's Rune of Wildness|0.01159|0|Runes|Exalted Orb
-I|Thane Grannell's Rune of Mastery|0.01385|1|Runes|Exalted Orb
-I|Thane Leld's Rune of Spring|0.004851|0|Runes|Exalted Orb
-I|The Greatwolf's Rune of Willpower|0.02446|4|Runes|Exalted Orb
-I|Thrud's Might|0.0228|0|Runes|Exalted Orb
-I|Uhtred's Sidereus|0.4034|97|Runes|Chaos Orb
-I|Vorana's Carnage|0.3196|37|Runes|Chaos Orb
-I|Warding Rune of Armature|0.006543|0|Runes|Exalted Orb
-I|Warding Rune of Courage|0.002241|0|Runes|Exalted Orb
-I|Warding Rune of Equinox|0.006125|0|Runes|Exalted Orb
-I|Warding Rune of Heart|0.02271|2|Runes|Exalted Orb
-I|Warding Rune of Hollowing|0.003202|0|Runes|Exalted Orb
-I|Warding Rune of Obsession|0.003202|0|Runes|Exalted Orb
+I|Omen of Dextral Exaltation|0.02802|139|Omens|Chaos Orb
+I|Omen of Dextral Necromancy|0.1903|1284|Omens|Chaos Orb
+I|Omen of Putrefaction|0.03458|67|Omens|Chaos Orb
+I|Omen of Resurgence|0.01352|60|Omens|Chaos Orb
+I|Omen of Sanctification|0.6283|288|Omens|Chaos Orb
+I|Omen of Sinistral Erasure|5.46|9385|Omens|Divine Orb
+I|Omen of the Ancients|0.01972|59|Omens|Chaos Orb
+I|Omen of the Blackblooded|0.03207|15|Omens|Exalted Orb
+I|Omen of the Blessed|0.161|259|Omens|Chaos Orb
+I|Omen of the Sovereign|0.001027|1|Omens|Exalted Orb
+I|Omen of Whittling|3.95|38626|Omens|Divine Orb
+I|Uhtred's Saga|0.4823|888|Omens|Chaos Orb
+I|Vorana's Saga|0.07332|46|Omens|Chaos Orb
+I|Omen of Answered Prayers|0.03815|0|Omens|Exalted Orb
+I|An Audience with the King|0.7072|2188|Fragments|Chaos Orb
+I|Azmeri Reliquary Key|176.7|383|Fragments|Divine Orb
+I|Breachlord Sac|5.32|3750|Fragments|Divine Orb
+I|Call of the Shadows|0.01909|169|Fragments|Chaos Orb
+I|Ancient Crisis Fragment|2.49|4809|Fragments|Chaos Orb
+I|Cowardly Fate|0.2384|159|Fragments|Chaos Orb
+I|Deadly Fate|0.2612|180|Fragments|Chaos Orb
+I|Faded Crisis Fragment|2.67|5279|Fragments|Chaos Orb
+I|Kulemak's Invitation|3.14|4800|Fragments|Chaos Orb
+I|Olroth's Reliquary Key|2.39|15|Fragments|Divine Orb
+I|Origin Cradle|0.4981|539|Fragments|Chaos Orb
+I|Raven's Reflection|3.58|5451|Fragments|Divine Orb
+I|Sevira's Second Signet|3.08|2849|Fragments|Chaos Orb
+I|Sevira's Third Signet|2.45|2320|Fragments|Chaos Orb
+I|Simulacrum|9.91|4570|Fragments|Divine Orb
+I|The Trialmaster's Reliquary Key|9.12|50|Fragments|Divine Orb
+I|The Triskelion Reforged|0.1222|22|Fragments|Chaos Orb
+I|Twilight Reliquary Key|0.04222|67|Fragments|Chaos Orb
+I|Zarokh's Reliquary Key: Against the Darkness|51.12|145|Fragments|Divine Orb
+I|Tangmazu's Reliquary Key|93.93|861|Fragments|Divine Orb
+I|Head of the King|2.27|5553|Fragments|Chaos Orb
+I|Origin Core|1.64|1121|Fragments|Divine Orb
+I|Origin Spark|0.9034|985|Fragments|Chaos Orb
+I|Ritualistic Reliquary Key|0.5624|11|Fragments|Chaos Orb
+I|Sevira's First Signet|2.16|2151|Fragments|Chaos Orb
+I|Shattered Triskelion|0.07937|37|Fragments|Chaos Orb
+I|Simulacrum Splinter|0.03132|1339|Fragments|Chaos Orb
+I|The Arbiter's Reliquary Key|9.69|155|Fragments|Divine Orb
+I|Victorious Fate|0.2356|156|Fragments|Chaos Orb
+I|Weathered Crisis Fragment|2.59|5057|Fragments|Chaos Orb
+I|Xesht's Reliquary Key|5.81|26|Fragments|Divine Orb
+I|Bloodbound Essence|1.25|8|Essences|Chaos Orb
+I|Essence of Battle|0.1667|0|Essences|Divine Orb
+I|Essence of Delirium|0.08322|19|Essences|Chaos Orb
+I|Essence of Electricity|0.003254|0|Essences|Exalted Orb
+I|Essence of Enhancement|0.02009|0|Essences|Exalted Orb
+I|Essence of Flames|0.006535|0|Essences|Exalted Orb
+I|Essence of Insulation|0.006282|0|Essences|Exalted Orb
+I|Essence of Ruin|0.01494|0|Essences|Exalted Orb
+I|Essence of Sorcery|0.01531|0|Essences|Exalted Orb
+I|Essence of the Breach|0.168|148|Essences|Chaos Orb
+I|Essence of the Infinite|0.01329|0|Essences|Exalted Orb
+I|Greater Essence of Alacrity|0.001966|0|Essences|Exalted Orb
+I|Greater Essence of Command|0.005969|3|Essences|Exalted Orb
+I|Greater Essence of Enhancement|0.001526|1|Essences|Exalted Orb
+I|Greater Essence of Flames|0.001641|0|Essences|Exalted Orb
+I|Greater Essence of Grounding|0.004926|4|Essences|Exalted Orb
+I|Greater Essence of Ice|0.001268|0|Essences|Exalted Orb
+I|Greater Essence of Insulation|0.005028|3|Essences|Exalted Orb
+I|Greater Essence of Opulence|0.09415|168|Essences|Chaos Orb
+I|Greater Essence of Ruin|0.01393|6|Essences|Exalted Orb
+I|Greater Essence of Sorcery|0.001294|0|Essences|Exalted Orb
+I|Greater Essence of the Body|0.001523|1|Essences|Exalted Orb
+I|Lesser Essence of Ice|0.003179|0|Essences|Exalted Orb
+I|Lesser Essence of Opulence|0.02066|0|Essences|Exalted Orb
+I|Lesser Essence of Ruin|0.003179|0|Essences|Exalted Orb
+I|Perfect Essence of Abrasion|0.008454|3|Essences|Exalted Orb
+I|Perfect Essence of Alacrity|0.004083|0|Essences|Exalted Orb
+I|Perfect Essence of Battle|0.1035|178|Essences|Chaos Orb
+I|Perfect Essence of Command|0.02302|6|Essences|Exalted Orb
+I|Perfect Essence of Electricity|0.01187|3|Essences|Exalted Orb
+I|Perfect Essence of Enhancement|0.06298|92|Essences|Chaos Orb
+I|Perfect Essence of Haste|0.09186|44|Essences|Chaos Orb
+I|Perfect Essence of Opulence|0.04541|14|Essences|Chaos Orb
+I|Perfect Essence of Ruin|0.003031|0|Essences|Exalted Orb
+I|Perfect Essence of Thawing|0.002584|0|Essences|Exalted Orb
+I|Perfect Essence of the Body|0.001686|0|Essences|Exalted Orb
+I|Perfect Essence of the Infinite|0.01291|9|Essences|Exalted Orb
+I|Essence of Abrasion|0.08685|5|Essences|Exalted Orb
+I|Essence of Alacrity|0.003768|0|Essences|Exalted Orb
+I|Essence of Command|0.01852|0|Essences|Exalted Orb
+I|Essence of Grounding|0.008126|0|Essences|Exalted Orb
+I|Essence of Haste|0.02384|1|Essences|Exalted Orb
+I|Essence of Horror|0.8632|456|Essences|Chaos Orb
+I|Essence of Hysteria|0.6215|287|Essences|Chaos Orb
+I|Essence of Ice|0.005677|0|Essences|Exalted Orb
+I|Essence of Insanity|0.1703|40|Essences|Chaos Orb
+I|Essence of Opulence|0.113|4|Essences|Chaos Orb
+I|Essence of Seeking|0.01321|0|Essences|Exalted Orb
+I|Essence of Thawing|0.006944|0|Essences|Exalted Orb
+I|Essence of the Abyss|0.02445|26|Essences|Exalted Orb
+I|Essence of the Body|0.02905|2|Essences|Exalted Orb
+I|Essence of the Mind|1.0|1|Essences|Divine Orb
+I|Essence of the Sanguar|0.2748|2|Essences|Chaos Orb
+I|Lesser Essence of Alacrity|0.003815|0|Essences|Exalted Orb
+I|Lesser Essence of the Mind|0.00106|0|Essences|Exalted Orb
+I|Greater Essence of Abrasion|0.007624|9|Essences|Exalted Orb
+I|Greater Essence of Battle|0.0005388|0|Essences|Exalted Orb
+I|Greater Essence of Electricity|0.002081|0|Essences|Exalted Orb
+I|Greater Essence of Haste|0.02585|24|Essences|Exalted Orb
+I|Greater Essence of Seeking|0.01164|2|Essences|Chaos Orb
+I|Greater Essence of Thawing|0.004307|2|Essences|Exalted Orb
+I|Greater Essence of the Infinite|0.002567|0|Essences|Exalted Orb
+I|Greater Essence of the Mind|0.0004699|0|Essences|Exalted Orb
+I|Lesser Essence of Abrasion|0.03498|2|Essences|Exalted Orb
+I|Lesser Essence of Battle|0.001589|0|Essences|Exalted Orb
+I|Lesser Essence of Command|0.001907|0|Essences|Exalted Orb
+I|Lesser Essence of Electricity|0.005881|0|Essences|Exalted Orb
+I|Lesser Essence of Enhancement|0.001699|0|Essences|Exalted Orb
+I|Lesser Essence of Flames|0.001907|0|Essences|Exalted Orb
+I|Lesser Essence of Grounding|0.004356|0|Essences|Exalted Orb
+I|Lesser Essence of Haste|0.004371|0|Essences|Exalted Orb
+I|Lesser Essence of Insulation|0.001431|0|Essences|Exalted Orb
+I|Lesser Essence of Seeking|0.01771|0|Essences|Exalted Orb
+I|Lesser Essence of Sorcery|0.006847|0|Essences|Exalted Orb
+I|Lesser Essence of Thawing|0.003815|0|Essences|Exalted Orb
+I|Lesser Essence of the Body|0.006017|0|Essences|Exalted Orb
+I|Lesser Essence of the Infinite|0.002296|0|Essences|Exalted Orb
+I|Perfect Essence of Flames|0.007652|2|Essences|Exalted Orb
+I|Perfect Essence of Grounding|0.02079|9|Essences|Exalted Orb
+I|Perfect Essence of Ice|0.007257|2|Essences|Exalted Orb
+I|Perfect Essence of Insulation|0.002439|0|Essences|Exalted Orb
+I|Perfect Essence of Seeking|0.007381|1|Essences|Exalted Orb
+I|Perfect Essence of Sorcery|0.003658|1|Essences|Exalted Orb
+I|Perfect Essence of the Mind|0.01161|8|Essences|Exalted Orb
+I|Adept Rune|0.01659|0|Runes|Exalted Orb
+I|Aldur's Legacy|160.8|26371|Runes|Divine Orb
+I|Ancient Rune of Animosity|0.003179|0|Runes|Exalted Orb
+I|Ancient Rune of Blades|0.007039|0|Runes|Exalted Orb
+I|Ancient Rune of Control|0.001272|0|Runes|Exalted Orb
+I|Ancient Rune of Decay|0.002271|0|Runes|Exalted Orb
+I|Ancient Rune of Detonation|0.003179|0|Runes|Exalted Orb
+I|Ancient Rune of Discovery|0.03022|0|Runes|Chaos Orb
+I|Ancient Rune of Dueling|0.01774|0|Runes|Exalted Orb
+I|Ancient Rune of Mechanism|0.01045|0|Runes|Exalted Orb
+I|Ancient Rune of Prowess|0.001589|0|Runes|Exalted Orb
+I|Ancient Rune of Retaliation|0.01419|0|Runes|Exalted Orb
+I|Ancient Rune of Shattering|0.01281|0|Runes|Exalted Orb
+I|Ancient Rune of Splinters|0.009435|1|Runes|Exalted Orb
+I|Ancient Rune of the Horde|0.01307|0|Runes|Exalted Orb
+I|Ancient Rune of the Titan|0.0106|0|Runes|Exalted Orb
+I|Astrid's Creativity|1.56|1181|Runes|Chaos Orb
+I|Betrayal of Aldur|0.07439|10|Runes|Chaos Orb
+I|Body Rune|0.03838|3|Runes|Exalted Orb
+I|Breath of Aldur|0.01534|0|Runes|Exalted Orb
+I|Cadigan's Epiphany|0.4334|112|Runes|Chaos Orb
+I|Ancient Rune of Extraction|0.01187|0|Runes|Exalted Orb
+I|Ancient Rune of Witchcraft|0.02146|1|Runes|Exalted Orb
+I|Countess Seske's Rune of Archery|0.07178|19|Runes|Chaos Orb
+I|Courtesan Mannan's Rune of Cruelty|0.0299|7|Runes|Exalted Orb
+I|Craiceann's Rune of Recovery|0.006298|0|Runes|Exalted Orb
+I|Craiceann's Rune of Warding|0.05815|20|Runes|Exalted Orb
+I|Emergent Possibility|6.74|178|Runes|Divine Orb
+I|Farrul's Rune of the Chase|0.1635|151|Runes|Chaos Orb
+I|Farrul's Rune of the Hunt|0.03098|13|Runes|Exalted Orb
+I|Fenumus' Rune of Agony|0.03654|12|Runes|Exalted Orb
+I|Fenumus' Rune of Draining|0.01731|2|Runes|Exalted Orb
+I|Fenumus' Rune of Spinning|0.01864|3|Runes|Exalted Orb
+I|Glacial Rune|0.009626|1|Runes|Exalted Orb
+I|Greater Adept Rune|0.00478|1|Runes|Exalted Orb
+I|Greater Desert Rune|0.0026|3|Runes|Exalted Orb
+I|Greater Inspiration Rune|0.001121|0|Runes|Exalted Orb
+I|Greater Resolve Rune|0.004311|1|Runes|Exalted Orb
+I|Greater Robust Rune|0.01846|18|Runes|Exalted Orb
+I|Greater Rune of Leadership|0.6941|68|Runes|Chaos Orb
+I|Greater Rune of Nobility|0.2569|14|Runes|Chaos Orb
+I|Greater Stone Rune|0.0005755|0|Runes|Exalted Orb
+I|Inspiration Rune|0.01135|0|Runes|Exalted Orb
+I|Iron Rune|0.06501|12|Runes|Exalted Orb
+I|Kolr's Hunt|0.3724|145|Runes|Chaos Orb
+I|Lesser Desert Rune|0.004423|0|Runes|Exalted Orb
+I|Lesser Rebirth Rune|0.003747|0|Runes|Exalted Orb
+I|Lesser Resolve Rune|0.02076|1|Runes|Exalted Orb
+I|Lesser Ward Rune|0.02319|0|Runes|Exalted Orb
+I|Masterwork Rune|0.4843|2199|Runes|Chaos Orb
+I|Medved's Tending|0.0947|6|Runes|Chaos Orb
+I|Perfect Adept Rune|1.56|27|Runes|Divine Orb
+I|Perfect Body Rune|1.41|290|Runes|Chaos Orb
+I|Perfect Charging Rune|1.35|1|Runes|Chaos Orb
+I|Perfect Desert Rune|1.55|118|Runes|Divine Orb
+I|Perfect Glacial Rune|1.35|83|Runes|Chaos Orb
+I|Perfect Inspiration Rune|1.41|12|Runes|Chaos Orb
+I|Perfect Mind Rune|1.38|46|Runes|Chaos Orb
+I|Perfect Stone Rune|1.48|7|Runes|Chaos Orb
+I|Perfect Storm Rune|1.36|105|Runes|Chaos Orb
+I|Resolve Rune|0.01104|0|Runes|Exalted Orb
+I|Robust Rune|0.01556|1|Runes|Exalted Orb
+I|Rune of Liberation|0.05041|7|Runes|Exalted Orb
+I|Rune of Consistency|0.009479|0|Runes|Exalted Orb
+I|Rune of Foundations|0.1537|39|Runes|Chaos Orb
+I|Rune of the Blossom|0.0208|2|Runes|Exalted Orb
+I|Saqawal's Rune of Erosion|0.0251|2|Runes|Exalted Orb
+I|Saqawal's Rune of the Sky|0.06572|34|Runes|Chaos Orb
+I|Serle's Triumph|0.5558|65|Runes|Chaos Orb
+I|Storm Rune|0.01049|2|Runes|Exalted Orb
+I|Thane Girt's Rune of Wildness|0.01142|0|Runes|Exalted Orb
+I|Thane Grannell's Rune of Mastery|0.01224|1|Runes|Exalted Orb
+I|Thane Leld's Rune of Spring|0.005208|0|Runes|Exalted Orb
+I|The Greatwolf's Rune of Willpower|0.02458|4|Runes|Exalted Orb
+I|Thrud's Might|0.02279|0|Runes|Exalted Orb
+I|Uhtred's Sidereus|0.3941|98|Runes|Chaos Orb
+I|Vorana's Carnage|0.2865|32|Runes|Chaos Orb
+I|Warding Rune of Armature|0.006231|0|Runes|Exalted Orb
+I|Warding Rune of Courage|0.002225|0|Runes|Exalted Orb
+I|Warding Rune of Equinox|0.006911|0|Runes|Exalted Orb
+I|Warding Rune of Heart|0.02403|2|Runes|Exalted Orb
+I|Warding Rune of Hollowing|0.003179|0|Runes|Exalted Orb
+I|Warding Rune of Obsession|0.003179|0|Runes|Exalted Orb
 I|Warding Rune of Reinforcement|0.01458|2|Runes|Exalted Orb
-I|Warding Rune of Stability|0.003202|0|Runes|Exalted Orb
-I|Ward Rune|0.02386|0|Runes|Exalted Orb
-I|Charging Rune|0.003202|0|Runes|Exalted Orb
-I|Desert Rune|0.007093|1|Runes|Exalted Orb
-I|Emergent Instinct|0.05357|1|Runes|Exalted Orb
-I|Emergent Protection|11.74|656|Runes|Divine Orb
-I|Emergent Vigour|17.04|488|Runes|Divine Orb
-I|Rune of Confrontation|0.002561|0|Runes|Exalted Orb
-I|Farrul's Rune of Grace|0.005184|0|Runes|Exalted Orb
-I|Greater Body Rune|0.01085|12|Runes|Exalted Orb
-I|Greater Charging Rune|0.01063|0|Runes|Exalted Orb
-I|Greater Glacial Rune|0.002579|2|Runes|Exalted Orb
-I|Greater Iron Rune|0.008631|43|Runes|Chaos Orb
-I|Greater Mind Rune|0.001649|1|Runes|Exalted Orb
-I|Greater Rebirth Rune|0.003635|1|Runes|Exalted Orb
-I|Greater Rune of Alacrity|3.42|304|Runes|Chaos Orb
-I|Greater Rune of Tithing|0.1148|3|Runes|Chaos Orb
-I|Greater Storm Rune|0.003351|4|Runes|Exalted Orb
-I|Greater Ward Rune|0.02034|1|Runes|Exalted Orb
-I|Hedgewitch Assandra's Rune of Wisdom|0.1082|59|Runes|Chaos Orb
-I|Ire of Aldur|0.005709|0|Runes|Exalted Orb
-I|Katla's Gloom|0.3786|66|Runes|Chaos Orb
-I|Lady Hestra's Rune of Winter|0.006455|0|Runes|Exalted Orb
-I|Lesser Adept Rune|0.02524|1|Runes|Exalted Orb
-I|Lesser Body Rune|0.02847|6|Runes|Exalted Orb
-I|Lesser Glacial Rune|0.008818|2|Runes|Exalted Orb
-I|Lesser Inspiration Rune|0.003545|0|Runes|Exalted Orb
-I|Lesser Iron Rune|0.02171|5|Runes|Exalted Orb
-I|Lesser Mind Rune|0.002436|0|Runes|Exalted Orb
-I|Lesser Robust Rune|0.01924|1|Runes|Exalted Orb
-I|Lesser Stone Rune|0.001186|0|Runes|Exalted Orb
-I|Lesser Storm Rune|0.007952|1|Runes|Exalted Orb
-I|Mind Rune|0.002378|0|Runes|Exalted Orb
-I|Passion of Aldur|0.02495|2|Runes|Exalted Orb
-I|Perfect Iron Rune|1.43|630|Runes|Divine Orb
-I|Perfect Rebirth Rune|1.52|32|Runes|Chaos Orb
-I|Perfect Resolve Rune|1.61|36|Runes|Divine Orb
-I|Perfect Robust Rune|1.46|247|Runes|Divine Orb
-I|Perfect Ward Rune|1.78|5|Runes|Divine Orb
-I|Rebirth Rune|0.01809|0|Runes|Exalted Orb
-I|Rune of Accumulation|0.02332|1|Runes|Exalted Orb
-I|Rune of Culmination|0.01741|0|Runes|Exalted Orb
-I|Rune of Reach|0.05131|4|Runes|Exalted Orb
-I|Rune of Renown|0.1434|45|Runes|Chaos Orb
-I|Rune of the Hunt|0.04491|5|Runes|Exalted Orb
-I|Rune of the Prism|0.01394|0|Runes|Exalted Orb
-I|Rune of Vital Flame|0.002455|0|Runes|Exalted Orb
-I|Rune of Vitality|0.02395|1|Runes|Exalted Orb
-I|Saqawal's Rune of Memory|0.0226|2|Runes|Exalted Orb
-I|Stone Rune|0.001372|0|Runes|Exalted Orb
-I|Thane Myrk's Rune of Summer|0.004783|0|Runes|Exalted Orb
-I|The Greatwolf's Rune of Claws|0.02069|5|Runes|Exalted Orb
-I|Warding Rune of Annihilation|0.005468|0|Runes|Exalted Orb
-I|Warding Rune of Bodyguards|0.007287|0|Runes|Exalted Orb
-I|Warding Rune of Desperation|0.002401|0|Runes|Exalted Orb
-I|Warding Rune of Disintegration|0.02895|1|Runes|Exalted Orb
-I|Warding Rune of Glancing|0.01356|0|Runes|Exalted Orb
-I|Warding Rune of Nourishment|0.01418|1|Runes|Exalted Orb
-I|Warding Rune of Protection|0.003202|0|Runes|Exalted Orb
-I|Warding Rune of Salvaging|0.003735|0|Runes|Exalted Orb
-I|Warding Rune of Symbiosis|0.002744|0|Runes|Exalted Orb
-I|Atmohua's Soul Core of Retreat|0.07488|5|Soul Cores|Chaos Orb
-I|Atziri's Soul Core of Alacrity|0.1924|9|Soul Cores|Chaos Orb
-I|Atziri's Soul Core of Vitality|0.5893|42|Soul Cores|Chaos Orb
-I|Atziri's Soul Core of Devotion|0.3352|22|Soul Cores|Chaos Orb
-I|Atziri's Soul Core of Inoculation|0.1008|2|Soul Cores|Chaos Orb
-I|Cholotl's Soul Core of War|0.01627|1|Soul Cores|Exalted Orb
-I|Citaqualotl's Soul Core of Foulness|0.03494|2|Soul Cores|Exalted Orb
-I|Citaqualotl's Thesis|0.5524|2|Soul Cores|Chaos Orb
-I|Guatelitzi's Soul Core of Endurance|0.08268|3|Soul Cores|Chaos Orb
-I|Guatelitzi's Thesis|60.11|912|Soul Cores|Divine Orb
-I|Jiquani's Soul Core of Abundance|0.121|3|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Automation|0.04208|1|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Malediction|1.66|102|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Munitions|0.03823|1|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Quaking|7.42|616|Soul Cores|Divine Orb
-I|Jiquani's Soul Core of Rallying|0.07031|0|Soul Cores|Exalted Orb
-I|Quipolatl's Soul Core of Flow|0.6111|108|Soul Cores|Chaos Orb
-I|Soul Core of Azcapa|1.73|503|Soul Cores|Chaos Orb
-I|Soul Core of Citaqualotl|0.1693|166|Soul Cores|Chaos Orb
-I|Soul Core of Jiquani|0.7536|410|Soul Cores|Chaos Orb
-I|Soul Core of Opiloti|0.06633|37|Soul Cores|Chaos Orb
-I|Soul Core of Puhuarte|0.07563|15|Soul Cores|Chaos Orb
-I|Soul Core of Tacati|0.2665|443|Soul Cores|Chaos Orb
-I|Soul Core of Ticaba|0.08591|22|Soul Cores|Chaos Orb
-I|Soul Core of Topotante|0.06856|45|Soul Cores|Chaos Orb
-I|Soul Core of Zantipi|0.1106|15|Soul Cores|Chaos Orb
-I|Topotante's Soul Core of Dampening|0.02888|2|Soul Cores|Exalted Orb
-I|Xipocado's Soul Core of Dominion|0.01571|1|Soul Cores|Exalted Orb
-I|Xopec's Soul Core of Power|0.2115|9|Soul Cores|Chaos Orb
-I|Estazunti's Soul Core of Convalescence|0.03211|2|Soul Cores|Exalted Orb
-I|Hayoxi's Soul Core of Heatproofing|0.08185|6|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Radiance|1.06|70|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Rippling|0.07945|1|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Severing|12.97|1157|Soul Cores|Divine Orb
-I|Jiquani's Soul Core of Snares|0.06295|0|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Squalls|0.1607|7|Soul Cores|Chaos Orb
-I|Jiquani's Soul Core of Targeting|0.02337|0|Soul Cores|Exalted Orb
-I|Jiquani's Soul Core of Thundering|0.04312|1|Soul Cores|Exalted Orb
-I|Jiquani's Thesis|75.13|852|Soul Cores|Divine Orb
-I|Opiloti's Soul Core of Assault|5.49|366|Soul Cores|Divine Orb
-I|Quipolatl's Thesis|7.12|81|Soul Cores|Divine Orb
-I|Raven-Touched Shard|159.2|10271|Soul Cores|Divine Orb
-I|Soul Core of Atmohua|0.07295|7|Soul Cores|Chaos Orb
-I|Soul Core of Cholotl|0.07775|5|Soul Cores|Chaos Orb
-I|Soul Core of Quipolatl|0.34|158|Soul Cores|Chaos Orb
-I|Soul Core of Tzamoto|0.06668|9|Soul Cores|Chaos Orb
-I|Soul Core of Vizoma|0.06039|17|Soul Cores|Chaos Orb
-I|Soul Core of Xopec|0.05694|5|Soul Cores|Chaos Orb
-I|Soul Core of Zalatl|0.07771|17|Soul Cores|Chaos Orb
-I|Tacati's Soul Core of Affliction|0.03864|2|Soul Cores|Exalted Orb
-I|Tzamoto's Soul Core of Ferocity|2.96|419|Soul Cores|Chaos Orb
-I|Uromoti's Soul Core of Attenuation|0.01673|0|Soul Cores|Exalted Orb
-I|Zalatl's Soul Core of Insulation|0.03476|1|Soul Cores|Exalted Orb
-I|Adaptive Catalyst|0.04222|444|Breach|Chaos Orb
-I|Breach Splinter|0.003177|339|Breach|Chaos Orb
-I|Breachstone|1.06|1158|Breach|Chaos Orb
-I|Carapace Catalyst|0.01327|116|Breach|Chaos Orb
-I|Esh's Catalyst|0.04061|362|Breach|Chaos Orb
-I|Flesh Catalyst|0.03565|446|Breach|Chaos Orb
-I|Necrotic Catalyst|0.03504|212|Breach|Chaos Orb
-I|Reaver Catalyst|0.2834|1651|Breach|Chaos Orb
-I|Refined Carapace Catalyst|0.05614|40|Breach|Chaos Orb
-I|Refined Chayula's Catalyst|0.1318|31|Breach|Chaos Orb
-I|Refined Necrotic Catalyst|0.9705|488|Breach|Divine Orb
-I|Refined Skittering Catalyst|0.047|3|Breach|Chaos Orb
-I|Refined Tul's Catalyst|0.1447|68|Breach|Chaos Orb
-I|Sibilant Catalyst|0.1398|836|Breach|Chaos Orb
-I|Uul-Netol's Catalyst|0.01591|75|Breach|Chaos Orb
-I|Xoph's Catalyst|0.08251|788|Breach|Chaos Orb
-I|Chayula's Catalyst|0.03829|193|Breach|Chaos Orb
-I|Neural Catalyst|0.01574|163|Breach|Chaos Orb
-I|Refined Adaptive Catalyst|0.009549|2|Breach|Exalted Orb
-I|Refined Esh's Catalyst|0.1305|56|Breach|Chaos Orb
-I|Refined Flesh Catalyst|0.0148|5|Breach|Chaos Orb
-I|Refined Neural Catalyst|0.01616|6|Breach|Chaos Orb
-I|Refined Reaver Catalyst|0.2031|74|Breach|Chaos Orb
-I|Refined Sibilant Catalyst|0.09377|25|Breach|Chaos Orb
-I|Refined Uul-Netol's Catalyst|0.01993|4|Breach|Chaos Orb
-I|Refined Xoph's Catalyst|0.1488|79|Breach|Chaos Orb
-I|Skittering Catalyst|0.02064|48|Breach|Chaos Orb
-I|Tul's Catalyst|0.04121|350|Breach|Chaos Orb
-I|Ancient Concentrated Liquid Isolation|0.2104|15|Liquid Emotions|Chaos Orb
-I|Ancient Concentrated Liquid Suffering|0.1304|15|Liquid Emotions|Chaos Orb
-I|Ancient Diluted Liquid Greed|0.003202|0|Liquid Emotions|Exalted Orb
-I|Ancient Diluted Liquid Ire|0.001814|0|Liquid Emotions|Exalted Orb
-I|Ancient Liquid Disgust|0.007888|0|Liquid Emotions|Exalted Orb
-I|Ancient Liquid Envy|0.005386|0|Liquid Emotions|Exalted Orb
-I|Ancient Liquid Paranoia|0.01236|1|Liquid Emotions|Exalted Orb
-I|Ancient Potent Liquid Contempt|0.4503|68|Liquid Emotions|Chaos Orb
-I|Ancient Potent Liquid Ferocity|0.05379|1|Liquid Emotions|Chaos Orb
-I|Ancient Concentrated Liquid Fear|0.04631|2|Liquid Emotions|Chaos Orb
-I|Ancient Diluted Liquid Guilt|0.003135|0|Liquid Emotions|Exalted Orb
-I|Ancient Liquid Despair|0.03883|5|Liquid Emotions|Chaos Orb
-I|Ancient Potent Liquid Melancholy|0.03145|3|Liquid Emotions|Chaos Orb
-I|Concentrated Liquid Isolation|6.71|3855|Liquid Emotions|Divine Orb
-I|Concentrated Liquid Suffering|2.06|1547|Liquid Emotions|Chaos Orb
-I|Diluted Liquid Ire|0.002227|3|Liquid Emotions|Exalted Orb
-I|Liquid Despair|0.2234|429|Liquid Emotions|Chaos Orb
-I|Liquid Envy|0.02311|50|Liquid Emotions|Chaos Orb
-I|Liquid Paranoia|0.02781|26|Liquid Emotions|Chaos Orb
-I|Potent Liquid Ferocity|1.73|1358|Liquid Emotions|Chaos Orb
-I|Concentrated Liquid Fear|0.6941|1158|Liquid Emotions|Chaos Orb
-I|Diluted Liquid Greed|0.007392|6|Liquid Emotions|Exalted Orb
-I|Diluted Liquid Guilt|0.003285|3|Liquid Emotions|Exalted Orb
-I|Liquid Disgust|0.07063|150|Liquid Emotions|Chaos Orb
-I|Potent Liquid Contempt|0.1463|59|Liquid Emotions|Chaos Orb
-I|Potent Liquid Melancholy|0.0368|22|Liquid Emotions|Chaos Orb
-I|Altered Collarbone|0.5005|149|Abyssal Bones|Chaos Orb
-I|Amanamu's Gaze|8.38|815|Abyssal Bones|Divine Orb
-I|Ancient Collarbone|2.47|2994|Abyssal Bones|Divine Orb
-I|Ancient Jawbone|6.31|13283|Abyssal Bones|Divine Orb
-I|Ancient Rib|2.15|3673|Abyssal Bones|Divine Orb
-I|Gnawed Jawbone|0.0231|8|Abyssal Bones|Exalted Orb
-I|Kurgal's Gaze|0.8154|17|Abyssal Bones|Chaos Orb
-I|Preserved Cranium|0.1888|340|Abyssal Bones|Chaos Orb
-I|Preserved Jawbone|0.01064|72|Abyssal Bones|Chaos Orb
-I|Tecrod's Gaze|26.93|3819|Abyssal Bones|Divine Orb
-I|Gnawed Collarbone|0.03109|9|Abyssal Bones|Exalted Orb
-I|Gnawed Rib|0.01691|6|Abyssal Bones|Exalted Orb
-I|Preserved Collarbone|0.242|1815|Abyssal Bones|Chaos Orb
-I|Preserved Rib|0.02312|163|Abyssal Bones|Chaos Orb
-I|Ulaman's Gaze|12.79|475|Abyssal Bones|Divine Orb
-I|Blazing Flux|0.07354|83|Expedition|Chaos Orb
-I|Chilling Flux|0.07475|76|Expedition|Chaos Orb
-I|Crackling Flux|0.0703|86|Expedition|Chaos Orb
-I|Perfect Flux|27.04|17228|Expedition|Divine Orb
-I|Thaumaturgic Flux (Level 13)|0.01326|0|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 15)|0.04616|0|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 16)|0.003202|0|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 17)|0.002702|0|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 18)|0.003597|0|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 19)|0.009834|1|Expedition|Exalted Orb
-I|Thaumaturgic Flux (Level 20)|0.03978|1|Expedition|Exalted Orb
-I|Void Flux|0.101|58|Expedition|Chaos Orb
-I|Expedition Logbook|0.07415|477|Expedition|Chaos Orb
-I|Adaptive Alloy|0.03245|2|Verisium|Exalted Orb
-I|Celestial Alloy|0.6809|263|Verisium|Chaos Orb
-I|Expansive Alloy|0.06927|26|Verisium|Chaos Orb
-I|Liquid Verisium|0.04949|1112|Verisium|Divine Orb
-I|Protective Alloy|0.07764|19|Verisium|Chaos Orb
-I|Revered Starlit Ore|0.3333|1|Verisium|Divine Orb
-I|Runic Alloy|0.07173|101|Verisium|Chaos Orb
-I|Sovereign Alloy|0.1501|82|Verisium|Chaos Orb
-I|Swift Alloy|0.01564|8|Verisium|Exalted Orb
-I|The Runefather's Alloy|0.141|9|Verisium|Chaos Orb
-I|Transcendent Alloy|0.1998|82|Verisium|Chaos Orb
-I|Venerable Starlit Ore|0.006627|0|Verisium|Exalted Orb
-I|Veridical Starlit Ore|0.02076|0|Verisium|Exalted Orb
-I|Verisium|7.47e-05|304|Verisium|Chaos Orb
-I|Cyclonic Alloy|0.01726|5|Verisium|Exalted Orb
-I|Exceptional Verisium|0.00651|51|Verisium|Chaos Orb
-I|Medved's Crest of the Circle|0.0006942|1|Verisium|Exalted Orb
-I|Mystic Alloy|0.02426|7|Verisium|Exalted Orb
-I|Olroth's Crest of the Sun|0.09114|39|Verisium|Chaos Orb
-I|Prismatic Alloy|0.07089|60|Verisium|Chaos Orb
-I|The Runebinder's Alloy|0.07197|2|Verisium|Chaos Orb
-I|Uhtred's Crest of the Chalice|0.006105|3|Verisium|Exalted Orb
-I|Vorana's Crest of the Scythe|0.003377|2|Verisium|Exalted Orb
-I|Warding Starlit Ore|0.06751|4|Verisium|Exalted Orb
-I|Bloodvial of Eldra|0.4824|1053|Forgemarks and Bloodmarks|Chaos Orb
-I|Bloodvial of Komaki|0.7512|1513|Forgemarks and Bloodmarks|Chaos Orb
-I|Bloodvial of Sevira|0.2842|445|Forgemarks and Bloodmarks|Chaos Orb
-I|Auric Gold|2.35|5533|Forgemarks and Bloodmarks|Chaos Orb
-I|Bloodvial of Rithva|0.05089|56|Forgemarks and Bloodmarks|Chaos Orb
-I|Sanguar Thread|0.004947|4|Forgemarks and Bloodmarks|Exalted Orb
-I|Eternal Gold|4.83|2191|Forgemarks and Bloodmarks|Divine Orb
-I|Incurable Hide|0.3051|2513|Forgemarks and Bloodmarks|Chaos Orb
-I|Scarlet Hide|0.005326|5|Forgemarks and Bloodmarks|Exalted Orb
-I|Undying Hide|4.53|1213|Forgemarks and Bloodmarks|Chaos Orb
-I|Sanguar Resin|0.02122|20|Forgemarks and Bloodmarks|Exalted Orb
-I|Crimson Iron|0.0036|5|Forgemarks and Bloodmarks|Exalted Orb
-I|Sanguar Oil|0.06837|17|Forgemarks and Bloodmarks|Exalted Orb
-I|Raw Bloodstone|0.2528|210|Forgemarks and Bloodmarks|Chaos Orb
-I|Sanguine Iron|0.7888|4080|Forgemarks and Bloodmarks|Chaos Orb
-I|Sovereign Iron|5.03|2229|Forgemarks and Bloodmarks|Divine Orb
-I|Vermilion Gold|0.02244|13|Forgemarks and Bloodmarks|Exalted Orb
-I|Bat Idol|22.19|5564|Idols|Divine Orb
-I|Carved Cunning|0.7579|12|Idols|Chaos Orb
-I|Carved Majesty|16.02|489|Idols|Divine Orb
-I|Carved Mischief|0.145|2|Idols|Chaos Orb
-I|Carved Tenacity|2.07|156|Idols|Chaos Orb
-I|Cat Idol|0.004775|0|Idols|Exalted Orb
-I|Bear Idol|0.0254|6|Idols|Exalted Orb
-I|Boar Idol|0.01797|4|Idols|Exalted Orb
-I|Idol of Alira|0.02736|1|Idols|Exalted Orb
-I|Idol of Eeshta|0.2078|42|Idols|Chaos Orb
-I|Idol of Egrin|0.08315|10|Idols|Chaos Orb
-I|Idol of Eramir|0.0292|0|Idols|Exalted Orb
-I|Idol of Greust|0.7984|69|Idols|Chaos Orb
-I|Idol of Maxarius|0.1889|53|Idols|Chaos Orb
-I|Idol of Oak|0.0147|0|Idols|Exalted Orb
-I|Idol of Ralakesh|4.35|278|Idols|Divine Orb
-I|Idol of the Martyr|0.03783|4|Idols|Exalted Orb
-I|Idol of the Sycophant|0.06484|13|Idols|Exalted Orb
-I|Idol of Yeena|0.009482|0|Idols|Exalted Orb
-I|Owl Idol|0.01495|2|Idols|Exalted Orb
-I|Primate Idol|0.2595|103|Idols|Chaos Orb
-I|Stag Idol|0.005805|0|Idols|Exalted Orb
-I|Stoat Idol|0.00517|0|Idols|Exalted Orb
-I|Wolf Idol|0.005681|0|Idols|Exalted Orb
-I|Fox Idol|0.1685|21|Idols|Chaos Orb
-I|Hawk Idol|0.04923|7|Idols|Exalted Orb
-I|Idol of Grold|0.02624|1|Idols|Exalted Orb
-I|Idol of Kraityn|0.03835|1|Idols|Exalted Orb
-I|Idol of Silk|0.01205|0|Idols|Exalted Orb
-I|Idol of Sirrius|1.25|497|Idols|Chaos Orb
-I|Idol of the Pharisee|0.01245|0|Idols|Exalted Orb
-I|Idol of Thruldana|0.0458|3|Idols|Exalted Orb
-I|Ox Idol|0.02533|15|Idols|Chaos Orb
-I|Panther Idol|0.02714|2|Idols|Exalted Orb
-I|Rabbit Idol|0.3064|210|Idols|Chaos Orb
-I|Snake Idol|0.01377|2|Idols|Exalted Orb
-I|Uncut Skill Gem (Level 12)|0.001586|0|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 14)|0.001404|1|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 15)|0.002034|1|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 17)|0.00148|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 19)|0.036|63|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 5)|0.01514|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 6)|0.001745|0|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 7)|0.04414|8|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 8)|0.01727|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 9)|0.003865|1|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 12)|0.01278|3|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 15)|0.2048|35|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 18)|0.02445|33|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 19)|0.1259|141|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 4)|0.09715|5|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 5)|0.0225|1|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 6)|0.01221|1|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 10)|0.004551|0|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 11)|0.006901|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 13)|0.001183|0|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 16)|0.002999|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 18)|0.0006349|2|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 1)|0.02673|5|Uncut Gems|Chaos Orb
-I|Uncut Skill Gem (Level 20)|3.35|4890|Uncut Gems|Chaos Orb
-I|Uncut Skill Gem (Level 2)|0.007628|1|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 3)|0.006369|1|Uncut Gems|Exalted Orb
-I|Uncut Skill Gem (Level 4)|0.00384|0|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 10)|0.01734|2|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 11)|0.03959|3|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 13)|0.01625|4|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 14)|0.1497|62|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 16)|0.1911|39|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 17)|0.03018|16|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 20)|3.21|1326|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 7)|0.04153|2|Uncut Gems|Exalted Orb
-I|Uncut Spirit Gem (Level 8)|1.2|49|Uncut Gems|Chaos Orb
-I|Uncut Spirit Gem (Level 9)|0.3991|13|Uncut Gems|Chaos Orb
-I|Uncut Support Gem (Level 1)|0.0007365|0|Uncut Gems|Exalted Orb
-I|Uncut Support Gem (Level 2)|0.003004|1|Uncut Gems|Exalted Orb
-I|Uncut Support Gem (Level 3)|0.01694|7|Uncut Gems|Exalted Orb
-I|Uncut Support Gem (Level 4)|0.01717|9|Uncut Gems|Exalted Orb
-I|Uncut Support Gem (Level 5)|0.01739|269|Uncut Gems|Chaos Orb
-I|Ahn's Citadel|0.06054|4|Lineage Support Gems|Chaos Orb
-I|Ailith's Chimes|0.03368|3|Lineage Support Gems|Exalted Orb
-I|Amanamu's Tithe|2.46|340|Lineage Support Gems|Chaos Orb
-I|Arbiter's Ignition|0.3057|30|Lineage Support Gems|Chaos Orb
-I|Arbiter's Reach|0.2604|9|Lineage Support Gems|Chaos Orb
-I|Arjun's Medal|0.002846|0|Lineage Support Gems|Exalted Orb
-I|Atziri's Allure|0.1305|2|Lineage Support Gems|Chaos Orb
-I|Atziri's Impatience|0.02017|1|Lineage Support Gems|Exalted Orb
-I|Breachlord's Amalgam|0.4876|19|Lineage Support Gems|Chaos Orb
-I|Breachlord's Rift|2.97|74|Lineage Support Gems|Divine Orb
-I|Arakaali's Lust|0.009687|1|Lineage Support Gems|Exalted Orb
-I|Atalui's Bloodletting|28.68|14379|Lineage Support Gems|Divine Orb
-I|Atziri's Communion|167.0|27616|Lineage Support Gems|Divine Orb
-I|Bhatair's Vengeance|0.008057|0|Lineage Support Gems|Exalted Orb
-I|Daresso's Passion|0.0163|5|Lineage Support Gems|Exalted Orb
-I|Darktongue's Reproach|0.1033|1|Lineage Support Gems|Chaos Orb
-I|Dominus' Grasp|0.04703|13|Lineage Support Gems|Exalted Orb
-I|Esh's Prowess|1.11|89|Lineage Support Gems|Chaos Orb
-I|Garukhan's Resolve|0.4643|9|Lineage Support Gems|Chaos Orb
-I|Guatelitzi's Ablation|0.003202|0|Lineage Support Gems|Exalted Orb
-I|Innocence's Ambition|0.01789|1|Lineage Support Gems|Exalted Orb
-I|Ixchel's Torment|0.2301|7|Lineage Support Gems|Chaos Orb
-I|Kalisa's Crescendo|0.07428|5|Lineage Support Gems|Chaos Orb
-I|Kulemak's Dominion|0.003202|0|Lineage Support Gems|Exalted Orb
-I|Kurgal's Leash|0.004563|0|Lineage Support Gems|Exalted Orb
-I|Medved's Felling|5.41|1219|Lineage Support Gems|Divine Orb
-I|Morgana's Tempest|0.01927|2|Lineage Support Gems|Exalted Orb
-I|Ngamahu's Fire|0.01994|0|Lineage Support Gems|Exalted Orb
-I|Oisn's Oath|0.01337|2|Lineage Support Gems|Exalted Orb
-I|Olroth's Hubris|0.04084|0|Lineage Support Gems|Exalted Orb
-I|Paquate's Pact|0.02445|2|Lineage Support Gems|Exalted Orb
-I|Prototype Seventeen|0.03082|0|Lineage Support Gems|Exalted Orb
-I|Rakiata's Flow|19.2|6412|Lineage Support Gems|Divine Orb
-I|Ratha's Assault|0.00848|0|Lineage Support Gems|Exalted Orb
-I|Rigwald's Ferocity|62.51|8616|Lineage Support Gems|Divine Orb
-I|Romira's Requital|0.01393|4|Lineage Support Gems|Exalted Orb
-I|Seraph's Heart|17.74|846|Lineage Support Gems|Divine Orb
-I|Sevira's Devotion|2.19|271|Lineage Support Gems|Divine Orb
-I|Sevira's Malice|0.02807|0|Lineage Support Gems|Exalted Orb
-I|Sione's Temper|0.3685|77|Lineage Support Gems|Chaos Orb
-I|Solerai's Spite|0.02148|0|Lineage Support Gems|Exalted Orb
-I|Tangmazu's Thurible|0.04159|1|Lineage Support Gems|Exalted Orb
-I|Tasalio's Rhythm|0.01453|0|Lineage Support Gems|Exalted Orb
+I|Warding Rune of Salvaging|0.005166|0|Runes|Exalted Orb
+I|Ward Rune|0.02379|0|Runes|Exalted Orb
+I|Charging Rune|0.003179|0|Runes|Exalted Orb
+I|Desert Rune|0.005366|1|Runes|Exalted Orb
+I|Emergent Instinct|0.05604|1|Runes|Exalted Orb
+I|Emergent Protection|12.21|720|Runes|Divine Orb
+I|Emergent Vigour|16.77|489|Runes|Divine Orb
+I|Rune of Confrontation|0.002543|0|Runes|Exalted Orb
+I|Warding Rune of Stability|0.003179|0|Runes|Exalted Orb
+I|Farrul's Rune of Grace|0.005206|0|Runes|Exalted Orb
+I|Greater Body Rune|0.01136|12|Runes|Exalted Orb
+I|Greater Charging Rune|0.01121|0|Runes|Exalted Orb
+I|Greater Glacial Rune|0.002483|2|Runes|Exalted Orb
+I|Greater Iron Rune|0.008172|42|Runes|Chaos Orb
+I|Greater Mind Rune|0.001703|1|Runes|Exalted Orb
+I|Greater Rebirth Rune|0.003558|1|Runes|Exalted Orb
+I|Greater Rune of Alacrity|3.89|364|Runes|Divine Orb
+I|Greater Rune of Tithing|0.1075|3|Runes|Chaos Orb
+I|Greater Storm Rune|0.003337|4|Runes|Exalted Orb
+I|Greater Ward Rune|0.01373|1|Runes|Exalted Orb
+I|Hedgewitch Assandra's Rune of Wisdom|0.1097|62|Runes|Chaos Orb
+I|Ire of Aldur|0.005145|0|Runes|Exalted Orb
+I|Katla's Gloom|0.3876|68|Runes|Chaos Orb
+I|Lady Hestra's Rune of Winter|0.007099|0|Runes|Exalted Orb
+I|Lesser Adept Rune|0.02342|1|Runes|Exalted Orb
+I|Lesser Body Rune|0.02982|6|Runes|Exalted Orb
+I|Lesser Glacial Rune|0.009008|2|Runes|Exalted Orb
+I|Lesser Inspiration Rune|0.003455|0|Runes|Exalted Orb
+I|Lesser Iron Rune|0.02097|5|Runes|Exalted Orb
+I|Lesser Mind Rune|0.002201|0|Runes|Exalted Orb
+I|Lesser Robust Rune|0.02044|2|Runes|Exalted Orb
+I|Lesser Stone Rune|0.001325|0|Runes|Exalted Orb
+I|Lesser Storm Rune|0.007742|1|Runes|Exalted Orb
+I|Mind Rune|0.002649|0|Runes|Exalted Orb
+I|Passion of Aldur|0.02412|2|Runes|Exalted Orb
+I|Perfect Iron Rune|1.42|619|Runes|Divine Orb
+I|Perfect Rebirth Rune|1.53|31|Runes|Chaos Orb
+I|Perfect Resolve Rune|1.64|36|Runes|Divine Orb
+I|Perfect Robust Rune|1.45|234|Runes|Divine Orb
+I|Perfect Ward Rune|1.79|6|Runes|Divine Orb
+I|Rebirth Rune|0.01717|0|Runes|Exalted Orb
+I|Rune of Accumulation|0.02147|1|Runes|Exalted Orb
+I|Rune of Culmination|0.01745|0|Runes|Exalted Orb
+I|Rune of Reach|0.05206|4|Runes|Exalted Orb
+I|Rune of Renown|0.145|48|Runes|Chaos Orb
+I|Rune of the Hunt|0.0409|5|Runes|Exalted Orb
+I|Rune of the Prism|0.01499|1|Runes|Exalted Orb
+I|Rune of Vital Flame|0.002484|0|Runes|Exalted Orb
+I|Rune of Vitality|0.02406|1|Runes|Exalted Orb
+I|Saqawal's Rune of Memory|0.01904|1|Runes|Exalted Orb
+I|Stone Rune|0.001734|0|Runes|Exalted Orb
+I|Thane Myrk's Rune of Summer|0.005419|0|Runes|Exalted Orb
+I|The Greatwolf's Rune of Claws|0.0204|5|Runes|Exalted Orb
+I|Warding Rune of Annihilation|0.00582|0|Runes|Exalted Orb
+I|Warding Rune of Bodyguards|0.007475|0|Runes|Exalted Orb
+I|Warding Rune of Desperation|0.002649|0|Runes|Exalted Orb
+I|Warding Rune of Disintegration|0.02377|1|Runes|Exalted Orb
+I|Warding Rune of Glancing|0.01148|0|Runes|Exalted Orb
+I|Warding Rune of Nourishment|0.01529|1|Runes|Exalted Orb
+I|Warding Rune of Protection|0.003179|0|Runes|Exalted Orb
+I|Warding Rune of Symbiosis|0.002782|0|Runes|Exalted Orb
+I|Atmohua's Soul Core of Retreat|0.06973|4|Soul Cores|Chaos Orb
+I|Atziri's Soul Core of Alacrity|0.1896|8|Soul Cores|Chaos Orb
+I|Atziri's Soul Core of Vitality|0.6301|47|Soul Cores|Chaos Orb
+I|Atziri's Soul Core of Devotion|0.3883|23|Soul Cores|Chaos Orb
+I|Atziri's Soul Core of Inoculation|0.06186|1|Soul Cores|Exalted Orb
+I|Cholotl's Soul Core of War|0.02008|1|Soul Cores|Exalted Orb
+I|Citaqualotl's Soul Core of Foulness|0.06336|4|Soul Cores|Chaos Orb
+I|Citaqualotl's Thesis|0.5672|2|Soul Cores|Chaos Orb
+I|Guatelitzi's Soul Core of Endurance|0.08199|3|Soul Cores|Chaos Orb
+I|Guatelitzi's Thesis|63.39|1183|Soul Cores|Divine Orb
+I|Jiquani's Soul Core of Abundance|0.1272|4|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Automation|0.02906|0|Soul Cores|Exalted Orb
+I|Jiquani's Soul Core of Malediction|1.83|109|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Munitions|0.04679|1|Soul Cores|Exalted Orb
+I|Jiquani's Soul Core of Quaking|7.84|668|Soul Cores|Divine Orb
+I|Jiquani's Soul Core of Rallying|0.07359|0|Soul Cores|Chaos Orb
+I|Quipolatl's Soul Core of Flow|0.6899|117|Soul Cores|Chaos Orb
+I|Soul Core of Azcapa|1.76|482|Soul Cores|Chaos Orb
+I|Soul Core of Citaqualotl|0.169|166|Soul Cores|Chaos Orb
+I|Soul Core of Jiquani|0.756|418|Soul Cores|Chaos Orb
+I|Soul Core of Opiloti|0.06731|39|Soul Cores|Chaos Orb
+I|Soul Core of Puhuarte|0.07841|19|Soul Cores|Chaos Orb
+I|Soul Core of Tacati|0.2743|461|Soul Cores|Chaos Orb
+I|Soul Core of Ticaba|0.08882|23|Soul Cores|Chaos Orb
+I|Soul Core of Topotante|0.07067|51|Soul Cores|Chaos Orb
+I|Soul Core of Zantipi|0.1094|15|Soul Cores|Chaos Orb
+I|Topotante's Soul Core of Dampening|0.02875|2|Soul Cores|Exalted Orb
+I|Xipocado's Soul Core of Dominion|0.01849|1|Soul Cores|Exalted Orb
+I|Xopec's Soul Core of Power|0.2146|9|Soul Cores|Chaos Orb
+I|Estazunti's Soul Core of Convalescence|0.03632|2|Soul Cores|Exalted Orb
+I|Hayoxi's Soul Core of Heatproofing|0.08181|6|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Radiance|1.08|74|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Rippling|0.08294|1|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Severing|13.2|1225|Soul Cores|Divine Orb
+I|Jiquani's Soul Core of Snares|0.03408|0|Soul Cores|Exalted Orb
+I|Jiquani's Soul Core of Squalls|0.1674|7|Soul Cores|Chaos Orb
+I|Jiquani's Soul Core of Targeting|0.019|0|Soul Cores|Exalted Orb
+I|Jiquani's Soul Core of Thundering|0.04244|1|Soul Cores|Exalted Orb
+I|Jiquani's Thesis|73.25|769|Soul Cores|Divine Orb
+I|Opiloti's Soul Core of Assault|5.51|366|Soul Cores|Divine Orb
+I|Quipolatl's Thesis|7.17|85|Soul Cores|Divine Orb
+I|Raven-Touched Shard|156.9|10353|Soul Cores|Divine Orb
+I|Soul Core of Atmohua|0.074|7|Soul Cores|Chaos Orb
+I|Soul Core of Cholotl|0.05579|3|Soul Cores|Exalted Orb
+I|Soul Core of Quipolatl|0.3483|165|Soul Cores|Chaos Orb
+I|Soul Core of Tzamoto|0.06499|9|Soul Cores|Chaos Orb
+I|Soul Core of Vizoma|0.06175|18|Soul Cores|Chaos Orb
+I|Soul Core of Xopec|0.05298|6|Soul Cores|Exalted Orb
+I|Soul Core of Zalatl|0.07876|17|Soul Cores|Chaos Orb
+I|Tacati's Soul Core of Affliction|0.03935|2|Soul Cores|Exalted Orb
+I|Tzamoto's Soul Core of Ferocity|3.04|432|Soul Cores|Chaos Orb
+I|Uromoti's Soul Core of Attenuation|0.01917|0|Soul Cores|Exalted Orb
+I|Zalatl's Soul Core of Insulation|0.03261|1|Soul Cores|Exalted Orb
+I|Adaptive Catalyst|0.04251|476|Breach|Chaos Orb
+I|Breach Splinter|0.003196|339|Breach|Chaos Orb
+I|Breachstone|1.06|1188|Breach|Chaos Orb
+I|Carapace Catalyst|0.01332|118|Breach|Chaos Orb
+I|Esh's Catalyst|0.04128|390|Breach|Chaos Orb
+I|Flesh Catalyst|0.03661|481|Breach|Chaos Orb
+I|Necrotic Catalyst|0.03629|219|Breach|Chaos Orb
+I|Reaver Catalyst|0.285|1723|Breach|Chaos Orb
+I|Refined Carapace Catalyst|0.0592|42|Breach|Chaos Orb
+I|Refined Chayula's Catalyst|0.1341|31|Breach|Chaos Orb
+I|Refined Necrotic Catalyst|1.01|481|Breach|Divine Orb
+I|Refined Skittering Catalyst|0.06478|4|Breach|Chaos Orb
+I|Refined Tul's Catalyst|0.1481|70|Breach|Chaos Orb
+I|Sibilant Catalyst|0.1363|834|Breach|Chaos Orb
+I|Uul-Netol's Catalyst|0.01557|76|Breach|Chaos Orb
+I|Xoph's Catalyst|0.08183|818|Breach|Chaos Orb
+I|Chayula's Catalyst|0.04044|206|Breach|Chaos Orb
+I|Neural Catalyst|0.01643|180|Breach|Chaos Orb
+I|Refined Adaptive Catalyst|0.01105|3|Breach|Exalted Orb
+I|Refined Esh's Catalyst|0.1286|54|Breach|Chaos Orb
+I|Refined Flesh Catalyst|0.01429|4|Breach|Chaos Orb
+I|Refined Neural Catalyst|0.01714|6|Breach|Chaos Orb
+I|Refined Reaver Catalyst|0.2068|77|Breach|Chaos Orb
+I|Refined Sibilant Catalyst|0.09143|24|Breach|Chaos Orb
+I|Refined Uul-Netol's Catalyst|0.02428|4|Breach|Divine Orb
+I|Refined Xoph's Catalyst|0.1513|80|Breach|Chaos Orb
+I|Skittering Catalyst|0.02093|47|Breach|Chaos Orb
+I|Tul's Catalyst|0.04276|387|Breach|Chaos Orb
+I|Ancient Concentrated Liquid Isolation|0.2091|16|Liquid Emotions|Chaos Orb
+I|Ancient Concentrated Liquid Suffering|0.1322|12|Liquid Emotions|Chaos Orb
+I|Ancient Diluted Liquid Greed|0.003235|0|Liquid Emotions|Exalted Orb
+I|Ancient Diluted Liquid Ire|0.001843|0|Liquid Emotions|Exalted Orb
+I|Ancient Liquid Disgust|0.007278|0|Liquid Emotions|Exalted Orb
+I|Ancient Liquid Envy|0.005097|0|Liquid Emotions|Exalted Orb
+I|Ancient Liquid Paranoia|0.01174|1|Liquid Emotions|Exalted Orb
+I|Ancient Potent Liquid Contempt|0.4475|65|Liquid Emotions|Chaos Orb
+I|Ancient Potent Liquid Ferocity|0.05591|1|Liquid Emotions|Chaos Orb
+I|Ancient Concentrated Liquid Fear|0.04732|3|Liquid Emotions|Chaos Orb
+I|Ancient Diluted Liquid Guilt|0.01497|1|Liquid Emotions|Chaos Orb
+I|Ancient Liquid Despair|0.04052|6|Liquid Emotions|Chaos Orb
+I|Ancient Potent Liquid Melancholy|0.0324|3|Liquid Emotions|Chaos Orb
+I|Concentrated Liquid Isolation|6.71|3883|Liquid Emotions|Divine Orb
+I|Concentrated Liquid Suffering|2.06|1582|Liquid Emotions|Chaos Orb
+I|Diluted Liquid Ire|0.001937|3|Liquid Emotions|Exalted Orb
+I|Liquid Despair|0.2243|437|Liquid Emotions|Chaos Orb
+I|Liquid Envy|0.02303|53|Liquid Emotions|Chaos Orb
+I|Liquid Paranoia|0.02667|26|Liquid Emotions|Chaos Orb
+I|Potent Liquid Ferocity|1.7|1393|Liquid Emotions|Chaos Orb
+I|Concentrated Liquid Fear|0.6974|1159|Liquid Emotions|Chaos Orb
+I|Diluted Liquid Greed|0.007337|6|Liquid Emotions|Exalted Orb
+I|Diluted Liquid Guilt|0.003088|3|Liquid Emotions|Exalted Orb
+I|Liquid Disgust|0.07068|149|Liquid Emotions|Chaos Orb
+I|Potent Liquid Contempt|0.1458|61|Liquid Emotions|Chaos Orb
+I|Potent Liquid Melancholy|0.03457|22|Liquid Emotions|Chaos Orb
+I|Altered Collarbone|0.4879|147|Abyssal Bones|Chaos Orb
+I|Amanamu's Gaze|8.31|862|Abyssal Bones|Divine Orb
+I|Ancient Collarbone|2.44|3106|Abyssal Bones|Divine Orb
+I|Ancient Jawbone|6.29|13666|Abyssal Bones|Divine Orb
+I|Ancient Rib|2.14|3789|Abyssal Bones|Divine Orb
+I|Gnawed Jawbone|0.02233|7|Abyssal Bones|Exalted Orb
+I|Kurgal's Gaze|0.8095|17|Abyssal Bones|Chaos Orb
+I|Preserved Cranium|0.189|350|Abyssal Bones|Chaos Orb
+I|Preserved Jawbone|0.01049|72|Abyssal Bones|Chaos Orb
+I|Tecrod's Gaze|27.15|4067|Abyssal Bones|Divine Orb
+I|Gnawed Collarbone|0.03145|9|Abyssal Bones|Exalted Orb
+I|Gnawed Rib|0.01584|5|Abyssal Bones|Exalted Orb
+I|Preserved Collarbone|0.2351|1858|Abyssal Bones|Chaos Orb
+I|Preserved Rib|0.02178|160|Abyssal Bones|Chaos Orb
+I|Ulaman's Gaze|12.78|456|Abyssal Bones|Divine Orb
+I|Blazing Flux|0.07342|87|Expedition|Chaos Orb
+I|Chilling Flux|0.0748|78|Expedition|Chaos Orb
+I|Crackling Flux|0.07091|84|Expedition|Chaos Orb
+I|Perfect Flux|26.99|17922|Expedition|Divine Orb
+I|Thaumaturgic Flux (Level 13)|0.01369|0|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 15)|0.04896|0|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 16)|0.003179|0|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 17)|0.002666|0|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 18)|0.003798|0|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 19)|0.00961|1|Expedition|Exalted Orb
+I|Thaumaturgic Flux (Level 20)|0.04009|1|Expedition|Exalted Orb
+I|Void Flux|0.1008|63|Expedition|Chaos Orb
+I|Expedition Logbook|0.07373|516|Expedition|Chaos Orb
+I|Adaptive Alloy|0.02972|2|Verisium|Exalted Orb
+I|Celestial Alloy|0.7033|283|Verisium|Chaos Orb
+I|Expansive Alloy|0.02414|8|Verisium|Exalted Orb
+I|Liquid Verisium|0.04946|1172|Verisium|Divine Orb
+I|Protective Alloy|0.06737|16|Verisium|Chaos Orb
+I|Revered Starlit Ore|0.3|0|Verisium|Divine Orb
+I|Runic Alloy|0.07143|103|Verisium|Chaos Orb
+I|Sovereign Alloy|0.1474|84|Verisium|Chaos Orb
+I|Swift Alloy|0.01533|8|Verisium|Exalted Orb
+I|The Runefather's Alloy|0.1374|10|Verisium|Chaos Orb
+I|Transcendent Alloy|0.2006|86|Verisium|Chaos Orb
+I|Venerable Starlit Ore|0.00579|0|Verisium|Exalted Orb
+I|Veridical Starlit Ore|0.02092|0|Verisium|Exalted Orb
+I|Verisium|7.186e-05|303|Verisium|Chaos Orb
+I|Cyclonic Alloy|0.01688|5|Verisium|Exalted Orb
+I|Exceptional Verisium|0.006458|50|Verisium|Chaos Orb
+I|Medved's Crest of the Circle|0.000607|1|Verisium|Exalted Orb
+I|Mystic Alloy|0.03637|11|Verisium|Chaos Orb
+I|Olroth's Crest of the Sun|0.09536|42|Verisium|Chaos Orb
+I|Prismatic Alloy|0.06736|58|Verisium|Chaos Orb
+I|The Runebinder's Alloy|0.0761|2|Verisium|Chaos Orb
+I|Uhtred's Crest of the Chalice|0.006177|3|Verisium|Exalted Orb
+I|Vorana's Crest of the Scythe|0.003033|2|Verisium|Exalted Orb
+I|Warding Starlit Ore|0.0671|4|Verisium|Exalted Orb
+I|Bloodvial of Eldra|0.488|1099|Forgemarks and Bloodmarks|Chaos Orb
+I|Bloodvial of Komaki|0.7534|1538|Forgemarks and Bloodmarks|Chaos Orb
+I|Bloodvial of Sevira|0.2816|424|Forgemarks and Bloodmarks|Chaos Orb
+I|Auric Gold|2.35|5808|Forgemarks and Bloodmarks|Chaos Orb
+I|Bloodvial of Rithva|0.04974|53|Forgemarks and Bloodmarks|Chaos Orb
+I|Sanguar Thread|0.004672|4|Forgemarks and Bloodmarks|Exalted Orb
+I|Eternal Gold|4.7|2115|Forgemarks and Bloodmarks|Divine Orb
+I|Incurable Hide|0.3057|2601|Forgemarks and Bloodmarks|Chaos Orb
+I|Scarlet Hide|0.005448|5|Forgemarks and Bloodmarks|Exalted Orb
+I|Undying Hide|4.56|1230|Forgemarks and Bloodmarks|Chaos Orb
+I|Sanguar Resin|0.02089|20|Forgemarks and Bloodmarks|Exalted Orb
+I|Crimson Iron|0.003405|5|Forgemarks and Bloodmarks|Exalted Orb
+I|Sanguar Oil|0.06905|17|Forgemarks and Bloodmarks|Exalted Orb
+I|Raw Bloodstone|0.2532|216|Forgemarks and Bloodmarks|Chaos Orb
+I|Sanguine Iron|0.7948|4124|Forgemarks and Bloodmarks|Chaos Orb
+I|Sovereign Iron|5.15|2358|Forgemarks and Bloodmarks|Divine Orb
+I|Vermilion Gold|0.02296|14|Forgemarks and Bloodmarks|Exalted Orb
+I|Bat Idol|23.33|5910|Idols|Divine Orb
+I|Carved Cunning|0.7518|11|Idols|Chaos Orb
+I|Carved Majesty|16.24|536|Idols|Divine Orb
+I|Carved Mischief|0.1399|2|Idols|Chaos Orb
+I|Carved Tenacity|2.06|155|Idols|Chaos Orb
+I|Cat Idol|0.0051|0|Idols|Exalted Orb
+I|Bear Idol|0.02516|6|Idols|Exalted Orb
+I|Boar Idol|0.01811|4|Idols|Exalted Orb
+I|Idol of Alira|0.02346|1|Idols|Exalted Orb
+I|Idol of Eeshta|0.2137|45|Idols|Chaos Orb
+I|Idol of Egrin|0.08408|12|Idols|Chaos Orb
+I|Idol of Eramir|0.02565|0|Idols|Exalted Orb
+I|Idol of Greust|0.9042|77|Idols|Chaos Orb
+I|Idol of Maxarius|0.1818|55|Idols|Chaos Orb
+I|Idol of Oak|0.01365|0|Idols|Exalted Orb
+I|Idol of Ralakesh|4.39|291|Idols|Divine Orb
+I|Idol of the Martyr|0.03725|4|Idols|Exalted Orb
+I|Idol of the Sycophant|0.07104|14|Idols|Exalted Orb
+I|Idol of Yeena|0.00901|0|Idols|Exalted Orb
+I|Owl Idol|0.01425|2|Idols|Exalted Orb
+I|Primate Idol|0.2662|110|Idols|Chaos Orb
+I|Stag Idol|0.005748|0|Idols|Exalted Orb
+I|Stoat Idol|0.003687|0|Idols|Exalted Orb
+I|Wolf Idol|0.004724|0|Idols|Exalted Orb
+I|Fox Idol|0.1684|22|Idols|Chaos Orb
+I|Hawk Idol|0.04847|7|Idols|Exalted Orb
+I|Idol of Grold|0.0248|1|Idols|Exalted Orb
+I|Idol of Kraityn|0.03607|2|Idols|Exalted Orb
+I|Idol of Silk|0.01211|0|Idols|Exalted Orb
+I|Idol of Sirrius|1.24|508|Idols|Chaos Orb
+I|Idol of the Pharisee|0.01171|0|Idols|Exalted Orb
+I|Idol of Thruldana|0.04379|3|Idols|Exalted Orb
+I|Ox Idol|0.02559|16|Idols|Chaos Orb
+I|Panther Idol|0.02665|1|Idols|Exalted Orb
+I|Rabbit Idol|0.3043|218|Idols|Chaos Orb
+I|Snake Idol|0.01383|2|Idols|Exalted Orb
+I|Uncut Skill Gem (Level 12)|0.001656|0|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 14)|0.00146|1|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 15)|0.001724|1|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 17)|0.001395|2|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 19)|0.03566|64|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 5)|0.01497|2|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 6)|0.001826|0|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 7)|0.04297|9|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 8)|0.01722|2|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 9)|0.004167|1|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 12)|0.01219|3|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 15)|0.2126|38|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 18)|0.02344|32|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 19)|0.1228|140|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 4)|0.09831|5|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 5)|0.02203|1|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 6)|0.01174|1|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 10)|0.004786|1|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 11)|0.006956|2|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 13)|0.001067|0|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 16)|0.00295|1|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 18)|0.0005918|2|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 1)|0.02878|5|Uncut Gems|Chaos Orb
+I|Uncut Skill Gem (Level 20)|3.31|4942|Uncut Gems|Chaos Orb
+I|Uncut Skill Gem (Level 2)|0.00615|0|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 3)|0.005928|0|Uncut Gems|Exalted Orb
+I|Uncut Skill Gem (Level 4)|0.003672|0|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 10)|0.01813|3|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 11)|0.04035|3|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 13)|0.01626|4|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 14)|0.1468|63|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 16)|0.1935|41|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 17)|0.02914|16|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 20)|3.24|1369|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 7)|0.04154|2|Uncut Gems|Exalted Orb
+I|Uncut Spirit Gem (Level 8)|1.2|53|Uncut Gems|Chaos Orb
+I|Uncut Spirit Gem (Level 9)|0.3857|13|Uncut Gems|Chaos Orb
+I|Uncut Support Gem (Level 1)|0.0007173|0|Uncut Gems|Exalted Orb
+I|Uncut Support Gem (Level 2)|0.002795|1|Uncut Gems|Exalted Orb
+I|Uncut Support Gem (Level 3)|0.01619|7|Uncut Gems|Exalted Orb
+I|Uncut Support Gem (Level 4)|0.01662|9|Uncut Gems|Exalted Orb
+I|Uncut Support Gem (Level 5)|0.01736|272|Uncut Gems|Chaos Orb
+I|Ahn's Citadel|0.06253|4|Lineage Support Gems|Chaos Orb
+I|Ailith's Chimes|0.03164|3|Lineage Support Gems|Exalted Orb
+I|Amanamu's Tithe|2.49|356|Lineage Support Gems|Chaos Orb
+I|Arbiter's Ignition|0.3032|30|Lineage Support Gems|Chaos Orb
+I|Arbiter's Reach|0.2613|9|Lineage Support Gems|Chaos Orb
+I|Arjun's Medal|0.002798|0|Lineage Support Gems|Exalted Orb
+I|Atziri's Allure|0.1271|2|Lineage Support Gems|Chaos Orb
+I|Atziri's Impatience|0.02107|1|Lineage Support Gems|Exalted Orb
+I|Breachlord's Amalgam|0.4338|16|Lineage Support Gems|Chaos Orb
+I|Breachlord's Rift|2.79|54|Lineage Support Gems|Divine Orb
+I|Arakaali's Lust|0.009888|1|Lineage Support Gems|Exalted Orb
+I|Atalui's Bloodletting|28.94|14755|Lineage Support Gems|Divine Orb
+I|Atziri's Communion|165.6|28261|Lineage Support Gems|Divine Orb
+I|Bhatair's Vengeance|0.00754|0|Lineage Support Gems|Exalted Orb
+I|Daresso's Passion|0.01634|6|Lineage Support Gems|Exalted Orb
+I|Darktongue's Reproach|0.02412|0|Lineage Support Gems|Exalted Orb
+I|Dominus' Grasp|0.0476|13|Lineage Support Gems|Exalted Orb
+I|Esh's Prowess|1.12|90|Lineage Support Gems|Chaos Orb
+I|Garukhan's Resolve|0.4588|9|Lineage Support Gems|Chaos Orb
+I|Guatelitzi's Ablation|0.003028|0|Lineage Support Gems|Exalted Orb
+I|Innocence's Ambition|0.007137|0|Lineage Support Gems|Exalted Orb
+I|Ixchel's Torment|0.2107|7|Lineage Support Gems|Chaos Orb
+I|Kalisa's Crescendo|0.07086|5|Lineage Support Gems|Chaos Orb
+I|Kulemak's Dominion|0.003179|0|Lineage Support Gems|Exalted Orb
+I|Kurgal's Leash|0.004165|0|Lineage Support Gems|Exalted Orb
+I|Medved's Felling|5.34|1303|Lineage Support Gems|Divine Orb
+I|Morgana's Tempest|0.01892|2|Lineage Support Gems|Exalted Orb
+I|Ngamahu's Fire|0.01609|0|Lineage Support Gems|Exalted Orb
+I|Oisn's Oath|0.01283|2|Lineage Support Gems|Exalted Orb
+I|Olroth's Hubris|0.04033|0|Lineage Support Gems|Exalted Orb
+I|Paquate's Pact|0.02665|2|Lineage Support Gems|Exalted Orb
+I|Prototype Seventeen|0.03991|1|Lineage Support Gems|Exalted Orb
+I|Rakiata's Flow|20.1|7170|Lineage Support Gems|Divine Orb
+I|Ratha's Assault|0.007947|0|Lineage Support Gems|Exalted Orb
+I|Rigwald's Ferocity|62.66|8940|Lineage Support Gems|Divine Orb
+I|Romira's Requital|0.01342|4|Lineage Support Gems|Exalted Orb
+I|Seraph's Heart|17.77|871|Lineage Support Gems|Divine Orb
+I|Sevira's Devotion|2.01|251|Lineage Support Gems|Divine Orb
+I|Sevira's Malice|0.03063|0|Lineage Support Gems|Exalted Orb
+I|Sione's Temper|0.3468|74|Lineage Support Gems|Chaos Orb
+I|Solerai's Spite|0.01961|0|Lineage Support Gems|Exalted Orb
+I|Tangmazu's Thurible|0.04003|1|Lineage Support Gems|Exalted Orb
+I|Tasalio's Rhythm|0.0133|0|Lineage Support Gems|Exalted Orb
 I|Tul's Avalanche|0.07692|0|Lineage Support Gems|Divine Orb
-I|Uhtred's Rite|0.1389|17|Lineage Support Gems|Chaos Orb
-I|Varashta's Blessing|0.002561|0|Lineage Support Gems|Exalted Orb
-I|Vilenta's Propulsion|0.006754|1|Lineage Support Gems|Exalted Orb
-I|Vruun's Aftermath|0.002696|0|Lineage Support Gems|Exalted Orb
-I|Xibaqua's Rending|0.1655|8|Lineage Support Gems|Chaos Orb
-I|Xoph's Pyre|35.1|3721|Lineage Support Gems|Divine Orb
-I|Zarokh's Revolt|0.04707|0|Lineage Support Gems|Exalted Orb
-I|Zerphi's Infamy|2.3|694|Lineage Support Gems|Chaos Orb
-I|Cirel's Cultivation|0.00333|0|Lineage Support Gems|Exalted Orb
-I|Dialla's Desire|103.8|12312|Lineage Support Gems|Divine Orb
-I|Uhtred's Exodus|46.79|1170|Lineage Support Gems|Divine Orb
-I|Uul-Netol's Embrace|164.9|12804|Lineage Support Gems|Divine Orb
-I|Doedre's Undoing|0.2604|62|Lineage Support Gems|Chaos Orb
-I|Einhar's Beastrite|0.01025|0|Lineage Support Gems|Exalted Orb
-I|Eonyr's Thunder|0.02788|1|Lineage Support Gems|Exalted Orb
-I|Esh's Radiance|18.95|2072|Lineage Support Gems|Divine Orb
-I|Greatwolf's Bane|0.6749|27|Lineage Support Gems|Chaos Orb
-I|Hayoxi's Fulmination|0.1281|2|Lineage Support Gems|Chaos Orb
-I|Helbrym's Hide|0.003202|0|Lineage Support Gems|Exalted Orb
-I|Her Declaration|60.57|5199|Lineage Support Gems|Divine Orb
-I|Hyrri's Draw|5.65|472|Lineage Support Gems|Divine Orb
-I|Kaom's Madness|0.1807|24|Lineage Support Gems|Chaos Orb
-I|Khatal's Rejuvenation|34.14|9541|Lineage Support Gems|Divine Orb
-I|Lundara's Gale|4.13|485|Lineage Support Gems|Divine Orb
-I|Meginord's Pride|0.1146|5|Lineage Support Gems|Chaos Orb
-I|Mrrigan's Insight|3.51|275|Lineage Support Gems|Divine Orb
-I|Olroth's Conviction|0.04106|0|Lineage Support Gems|Chaos Orb
-I|Silas' Hunger|173.1|6953|Lineage Support Gems|Divine Orb
-I|Sin's Lament|0.008305|0|Lineage Support Gems|Exalted Orb
-I|Styrn's Ferocity|0.1435|3|Lineage Support Gems|Chaos Orb
-I|Styrn's Mountain|0.01549|0|Lineage Support Gems|Exalted Orb
-I|Tacati's Ire|0.01067|1|Lineage Support Gems|Exalted Orb
-I|Tawhoa's Tending|0.003202|0|Lineage Support Gems|Exalted Orb
-I|Tecrod's Revenge|0.1338|10|Lineage Support Gems|Chaos Orb
-I|Trickster's Shard|0.1494|4|Lineage Support Gems|Chaos Orb
-I|Tul's Stillness|38.6|3866|Lineage Support Gems|Divine Orb
-I|Uhtred's Augury|20.19|1962|Lineage Support Gems|Divine Orb
-I|Uhtred's Constellation|0.2126|43|Lineage Support Gems|Chaos Orb
-I|Uhtred's Omen|9.77|1867|Lineage Support Gems|Divine Orb
-I|Uruk's Smelting|0.03846|18|Lineage Support Gems|Exalted Orb
-I|Viridi's Lead|0.008645|0|Lineage Support Gems|Exalted Orb
-I|Vorana's Siege|36.45|22663|Lineage Support Gems|Divine Orb
-I|Vruun's Inevitability|0.002561|0|Lineage Support Gems|Exalted Orb
-I|Zarokh's Refrain|0.08277|3|Lineage Support Gems|Chaos Orb
+I|Uhtred's Exodus|46.13|1222|Lineage Support Gems|Divine Orb
+I|Uhtred's Rite|0.1561|20|Lineage Support Gems|Chaos Orb
+I|Varashta's Blessing|0.002755|0|Lineage Support Gems|Exalted Orb
+I|Vilenta's Propulsion|0.006358|1|Lineage Support Gems|Exalted Orb
+I|Vruun's Aftermath|0.002743|0|Lineage Support Gems|Exalted Orb
+I|Xibaqua's Rending|0.1643|9|Lineage Support Gems|Chaos Orb
+I|Xoph's Pyre|34.19|3840|Lineage Support Gems|Divine Orb
+I|Zarokh's Revolt|0.04674|0|Lineage Support Gems|Exalted Orb
+I|Zerphi's Infamy|2.25|750|Lineage Support Gems|Chaos Orb
+I|Cirel's Cultivation|0.002782|0|Lineage Support Gems|Exalted Orb
+I|Dialla's Desire|102.8|12666|Lineage Support Gems|Divine Orb
+I|Uul-Netol's Embrace|164.0|13256|Lineage Support Gems|Divine Orb
+I|Doedre's Undoing|0.2591|64|Lineage Support Gems|Chaos Orb
+I|Einhar's Beastrite|0.008946|0|Lineage Support Gems|Exalted Orb
+I|Eonyr's Thunder|0.02812|1|Lineage Support Gems|Exalted Orb
+I|Esh's Radiance|18.95|2110|Lineage Support Gems|Divine Orb
+I|Greatwolf's Bane|0.6856|30|Lineage Support Gems|Chaos Orb
+I|Hayoxi's Fulmination|0.1241|2|Lineage Support Gems|Chaos Orb
+I|Helbrym's Hide|0.003179|0|Lineage Support Gems|Exalted Orb
+I|Her Declaration|62.12|5829|Lineage Support Gems|Divine Orb
+I|Hyrri's Draw|5.25|468|Lineage Support Gems|Divine Orb
+I|Kaom's Madness|0.1801|25|Lineage Support Gems|Chaos Orb
+I|Khatal's Rejuvenation|34.61|9721|Lineage Support Gems|Divine Orb
+I|Lundara's Gale|4.33|539|Lineage Support Gems|Divine Orb
+I|Meginord's Pride|0.1006|4|Lineage Support Gems|Chaos Orb
+I|Mrrigan's Insight|3.39|305|Lineage Support Gems|Divine Orb
+I|Olroth's Conviction|0.04121|0|Lineage Support Gems|Chaos Orb
+I|Silas' Hunger|174.4|7207|Lineage Support Gems|Divine Orb
+I|Sin's Lament|0.008575|0|Lineage Support Gems|Exalted Orb
+I|Styrn's Ferocity|0.1382|3|Lineage Support Gems|Chaos Orb
+I|Styrn's Mountain|0.01407|0|Lineage Support Gems|Exalted Orb
+I|Tacati's Ire|0.008465|1|Lineage Support Gems|Exalted Orb
+I|Tawhoa's Tending|0.003073|0|Lineage Support Gems|Exalted Orb
+I|Tecrod's Revenge|0.131|10|Lineage Support Gems|Chaos Orb
+I|Trickster's Shard|0.14|5|Lineage Support Gems|Chaos Orb
+I|Tul's Stillness|38.5|4074|Lineage Support Gems|Divine Orb
+I|Uhtred's Augury|19.99|2006|Lineage Support Gems|Divine Orb
+I|Uhtred's Constellation|0.2124|44|Lineage Support Gems|Chaos Orb
+I|Uhtred's Omen|9.77|1864|Lineage Support Gems|Divine Orb
+I|Uruk's Smelting|0.038|19|Lineage Support Gems|Exalted Orb
+I|Viridi's Lead|0.00545|0|Lineage Support Gems|Exalted Orb
+I|Vorana's Siege|36.22|23598|Lineage Support Gems|Divine Orb
+I|Vruun's Inevitability|0.002514|0|Lineage Support Gems|Exalted Orb
+I|Zarokh's Refrain|0.08243|3|Lineage Support Gems|Chaos Orb
